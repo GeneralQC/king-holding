@@ -100,7 +100,7 @@ export default function Home() {
         <div className="footer-top">
           <div className="brand footer-brand"><span className="brand-mark">K</span><span>KING <i>HOLDING</i></span></div>
           <div className="footer-message">Capital allocated<br />with conviction.</div>
-          <a className="footer-contact" href="https://x.com/" target="_blank" rel="noreferrer">Connect on X <ArrowUpRight size={15} /></a>
+          <a className="footer-contact" href="https://x.com/b_phirawat" target="_blank" rel="noreferrer">X / @b_phirawat <ArrowUpRight size={15} /></a>
         </div>
         <div className="footer-bottom"><span>© {new Date().getFullYear()} KING HOLDING</span><span>LONG-TERM CAPITAL · DISCIPLINED OWNERSHIP</span><span>THAILAND</span></div>
         <p className="footer-disclaimer">This website is for informational purposes only and does not constitute investment advice, an offer, or a solicitation to buy or sell securities.</p>
