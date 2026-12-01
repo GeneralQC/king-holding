@@ -56,7 +56,7 @@ export default function Home() {
       <section className="portfolio section" id="portfolio">
         <div className="section-heading">
           <div>
-            <div className="section-kicker">01 — PORTFOLIO</div>
+            <div className="section-kicker">01 / PORTFOLIO</div>
             <h2>Portfolio overview</h2>
           </div>
           <span className="muted-note">As of {portfolioAsOf}</span>
@@ -75,8 +75,8 @@ export default function Home() {
       </section>
 
       <section className="performance section" id="performance">
-        <div className="section-kicker">03 — PERFORMANCE</div>
-        <div className="performance-heading"><div><h2>Performance<br /><em>at a glance.</em></h2><p className="performance-copy">Unrealized return by current holding, calculated from Webull average cost and latest quoted price.</p></div><span className="webull-tag">● WEBULL DATA</span></div>
+        <div className="section-kicker">02 / PERFORMANCE</div>
+        <div className="performance-heading"><div><h2>PORTFOLIO<br /><em>performance.</em></h2><p className="performance-copy">Unrealized return by current holding, calculated from Webull average cost and latest quoted price.</p></div><span className="webull-tag">● WEBULL DATA</span></div>
         <div className="performance-summary performance-summary-single">
           <div><small>INDICATIVE PORTFOLIO RETURN</small><strong>+15.92%</strong><span>Current holdings vs. displayed average cost</span></div>
         </div>
