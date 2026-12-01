@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Menu, X, ChevronDown } from "lucide-react";
 
-const nav = [["Portfolio", "#portfolio"]];
+const nav = [["Portfolio", "#portfolio"], ["Performance", "#performance"]];
 
 const portfolioAsOf = "1 December 2026";
 const holdings = [
@@ -94,6 +94,25 @@ export default function Home() {
         <p className="disclaimer">Portfolio weights are calculated from the latest available Webull position quantities and quoted prices retrieved for this update, then normalized across the six disclosed holdings. Share quantities, cost basis, account identifiers, cash balances, and personal account details are not displayed. Figures may change with market prices and account activity.</p>
       </section>
 
+      <section className="performance section" id="performance">
+        <div className="section-heading">
+          <div className="section-title-line"><div className="section-kicker">02 / PERFORMANCE</div><h2>Performance vs. benchmark</h2></div>
+          <span className="muted-note">2 Jan – 30 Nov 2026 · USD price return</span>
+        </div>
+        <div className="performance-intro"><p>Year-to-date comparison against the S&amp;P 500, represented by SPY.</p><span className="webull-tag">SOURCE · WEBULL HISTORICAL DAILY CLOSE</span></div>
+        <div className="performance-grid">
+          <div className="performance-card"><small>ACTUAL ACCOUNT RETURN</small><strong className="return-unavailable">N/A</strong><span>Complete account transaction history is not available for this period.</span></div>
+          <div className="performance-card"><small>HYPOTHETICAL CURRENT-HOLDINGS RETURN</small><strong className="negative">−4.68%</strong><span>Assumes today’s share quantities were held from 2 January 2026.</span></div>
+          <div className="performance-card"><small>S&amp;P 500 · SPY PROXY</small><strong className="positive">+8.12%</strong><span>SPY price change over the same period.</span></div>
+        </div>
+        <div className="performance-chart">
+          <div className="performance-chart-heading"><b>YTD price performance</b><span>Percentage change · USD</span></div>
+          <div className="performance-bar-row"><b>KING*</b><div className="performance-bar-track"><span className="performance-bar-loss" style={{ width: "4.68%" }} /></div><strong className="negative">−4.68%</strong></div>
+          <div className="performance-bar-row"><b>SPY</b><div className="performance-bar-track"><span className="performance-bar-gain" style={{ width: "8.12%" }} /></div><strong className="positive">+8.12%</strong></div>
+          <div className="performance-spread">Underperformed benchmark by <strong>12.80 percentage points</strong></div>
+        </div>
+        <p className="disclaimer">*Hypothetical fixed-quantity basket using current Webull holdings: CB, PDD, SIRI, BRK.B, LEN and TME. This is not the account’s actual return and does not reflect historical purchases, sales, deposits, withdrawals, dividends, fees or FX effects. SPY is used as a price-return proxy for the S&amp;P 500; distributions are excluded. Historical prices: 2 January 2026 to 30 November 2026.</p>
+      </section>
       <footer id="contact">
         <div className="footer-top">
           <div className="brand footer-brand"><span className="brand-mark">K</span><span>KING <i>HOLDING</i></span></div>
