@@ -93,3 +93,30 @@ footer { padding: 65px 7.2% 25px; background: #eeeDE7; }
   .footer-contact { grid-column: 2; grid-row: 1; }
   .footer-bottom { flex-direction: column; gap: 12px; }
 }
+
+
+/* Refined editorial layout */
+:root{--paper:#f3f1eb;--ink:#152a35;--gold:#b49a6a;--line:#d8d9d1;--white:#fbfaf6}
+.topbar{height:78px;background:rgba(243,241,235,.96);position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
+.brand-mark{width:36px;height:36px;font-size:23px}
+.nav{gap:34px;font-size:10px}
+.hero{background:radial-gradient(ellipse at 78% 30%,#29424b 0%,#172d37 42%,#10232d 100%);min-height:670px;padding-top:145px}
+.hero h1{font-size:clamp(58px,7vw,94px);line-height:1.04;max-width:850px}
+.hero-copy{font-size:14px;max-width:440px}
+.section{padding-top:110px;padding-bottom:110px}
+.intro{background:#fbfaf6}
+.intro-content{gap:10%;margin-top:55px}
+.portfolio-table{border-top:1px solid #cfd2ca}
+.table-row{min-height:88px;transition:background .2s;padding-left:12px;padding-right:12px}
+.table-row:not(.table-head):hover{background:#eeede6}
+.table-row b{font-size:20px}
+.weight{font-size:17px;color:var(--ink);font-family:'Playfair Display',serif}
+.performance{background:linear-gradient(135deg,#10232d,#1c3540)}
+.performance-panel{background:rgba(255,255,255,.025);padding:36px;border-color:#52616a}
+.panel-value{font-size:76px;color:#d5c29a}
+.panel-foot{font-size:10px}
+.journal-empty{padding:38px 12px;transition:padding .2s}
+.journal-empty:hover{padding-left:20px;padding-right:20px}
+footer{background:#e8e7df}
+.footer-message{font-size:32px}
+@media(max-width:760px){.hero{padding-top:100px;min-height:590px}.section{padding-top:75px;padding-bottom:75px}.nav{gap:20px}.table-row{min-height:76px}}
