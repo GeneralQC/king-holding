@@ -41,9 +41,16 @@ export default function Home() {
         <h1>Capital with a<br /><em>long-term conviction.</em></h1>
         <div className="hero-bottom">
           <p className="hero-copy">Independent thinking. Disciplined ownership. A patient approach to building lasting value.</p>
-          <a href="#portfolio" className="text-link">View portfolio <ArrowUpRight size={15} /></a>
+          <a href="#portfolio" className="text-link">Explore our portfolio <ArrowUpRight size={15} /></a>
         </div>
-        <div className="hero-index">EST. FOR THE LONG RUN <span>01 / 04</span></div>
+        <div className="hero-visual" aria-label="Cinematic footage of a modern glass office building">
+          <video autoPlay muted loop playsInline preload="metadata" poster="https://images.pexels.com/videos/8783209/pexels-photo-8783209.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600">
+            <source src="https://videos.pexels.com/video-files/8783209/8783209-hd_1920_1080_30fps.mp4" type="video/mp4" />
+          </video>
+          <div className="visual-shade" />
+          <div className="visual-caption"><span>01 / ARCHITECTURE &amp; PERSPECTIVE</span><span>BUILT FOR THE LONG RUN</span></div>
+        </div>
+        <div className="hero-index">EST. FOR THE LONG RUN <span>INDEPENDENT · DISCIPLINED · LONG-TERM</span></div>
       </section>
 
 
