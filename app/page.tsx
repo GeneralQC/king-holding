@@ -3,12 +3,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Menu, X, ChevronDown } from "lucide-react";
 
-const nav = [
-  ["Philosophy", "#philosophy"],
-  ["Portfolio", "#portfolio"],
-  ["Performance", "#performance"],
-  ["Journal", "#journal"]
-];
+const nav = [["Portfolio overview", "#portfolio"], ["Performance", "#performance"]];
 
 const portfolioAsOf = "1 December 2026";
 const holdings = [
@@ -42,25 +37,15 @@ export default function Home() {
       </header>
 
       <section className="hero">
-        <div className="eyebrow"><span className="eyebrow-line" /> PRIVATE INVESTMENT HOLDING</div>
+        <div className="eyebrow"><span className="eyebrow-line" /> KING HOLDING · WEBULL PORTFOLIO</div>
         <h1>Capital with a<br /><em>long-term conviction.</em></h1>
         <div className="hero-bottom">
           <p className="hero-copy">Independent thinking. Disciplined ownership. A patient approach to building lasting value.</p>
-          <a href="#philosophy" className="text-link">Discover our approach <ArrowUpRight size={15} /></a>
+          <a href="#portfolio" className="text-link">View portfolio <ArrowUpRight size={15} /></a>
         </div>
         <div className="hero-index">EST. FOR THE LONG RUN <span>01 / 04</span></div>
       </section>
 
-      <section className="intro section" id="philosophy">
-        <div className="section-kicker">01 — OUR PHILOSOPHY</div>
-        <div className="intro-content">
-          <h2>Ownership is a<br />long-term commitment.</h2>
-          <div className="intro-text">
-            <p>Our approach is grounded in business quality, intrinsic value, and disciplined capital allocation. We focus on understanding what we own rather than predicting every market movement.</p>
-            <p>We believe thoughtful research and patience are essential advantages in the pursuit of sustainable long-term returns.</p>
-          </div>
-        </div>
-      </section>
 
       <section className="portfolio section" id="portfolio">
         <div className="section-heading">
@@ -84,36 +69,20 @@ export default function Home() {
       </section>
 
       <section className="performance section" id="performance">
-        <div className="section-kicker">03 — PERFORMANCE</div>
-        <div className="performance-grid">
-          <div>
-            <h2>Progress measured<br /><em>with discipline.</em></h2>
-            <p className="performance-copy">Investment performance will be reported periodically, with a focus on transparency and consistency.</p>
-          </div>
-          <div className="performance-panel">
-            <div className="panel-label">CURRENT HOLDINGS SNAPSHOT</div>
-            <div className="panel-value">—<small>%</small></div>
-            <div className="panel-foot"><span>Current unrealized return</span><span>+15.92% indicative</span></div>
-            <div className="panel-rule" />
-            <p>Current positions versus displayed average cost. Indicative only; excludes realized trades, dividends, fees, and external cash flows. Historical CAGR will be added when sufficient account history is available.</p>
-          </div>
+        <div className="section-kicker">02 — PERFORMANCE</div>
+        <div className="performance-heading"><div><h2>Performance<br /><em>at a glance.</em></h2><p className="performance-copy">Unrealized return by current holding, calculated from Webull average cost and latest quoted price.</p></div><span className="webull-tag">● WEBULL DATA</span></div>
+        <div className="performance-summary">
+          <div><small>INDICATIVE PORTFOLIO RETURN</small><strong>+15.92%</strong><span>Current holdings vs. displayed average cost</span></div>
+          <div><small>INDICATIVE UNREALIZED GAIN</small><strong>+$1,949</strong><span>USD · approximate, before fees and dividends</span></div>
         </div>
+        <div className="chart-card"><div className="chart-title"><b>Return by holding</b><small>Unrealized return · percent · Webull snapshot 1 Dec 2026</small></div>
+          {[
+            ["CB",24.29],["PDD",4.92],["BRK.B",13.18],["TME",13.21],["SIRI",48.93],["LEN",-3.26]
+          ].map(([ticker,value])=><div className="bar-row" key={ticker}><b>{ticker}</b><div className="bar-track"><span className={value<0?"bar-negative":"bar-positive"} style={{width:(Math.abs(value)/50*100)+"%"}} /></div><strong className={value<0?"negative":"positive"}>{value>0?"+":""}{value.toFixed(2)}%</strong></div>)}
+        </div>
+        <p className="disclaimer">This is the unrealized return of currently held positions, not the account's historical time-weighted or money-weighted return. Closed positions, dividends, fees, deposits, and withdrawals are excluded. Historical compounding (CAGR) will be displayed when complete account history is available.</p>
       </section>
 
-      <section className="journal section" id="journal">
-        <div className="section-heading">
-          <div>
-            <div className="section-kicker">04 — INVESTMENT JOURNAL</div>
-            <h2>Research & perspectives</h2>
-          </div>
-          <span className="muted-note">Notes on businesses and capital</span>
-        </div>
-        <div className="journal-empty">
-          <span className="journal-number">01</span>
-          <div><h3>Thoughtful analysis takes time.</h3><p>Investment theses and research notes will appear here when ready to share.</p></div>
-          <ChevronDown className="journal-arrow" size={18} />
-        </div>
-      </section>
 
       <footer id="contact">
         <div className="footer-top">
