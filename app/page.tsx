@@ -37,27 +37,25 @@ export default function Home() {
       </header>
 
       <section className="hero">
-        <div className="eyebrow"><span className="eyebrow-line" /> KING HOLDING · WEBULL PORTFOLIO</div>
-        <h1>Capital with a<br /><em>long-term conviction.</em></h1>
-        <div className="hero-bottom">
-          <p className="hero-copy">Independent thinking. Disciplined ownership. A patient approach to building lasting value.</p>
-          <a href="#portfolio" className="text-link">Explore our portfolio <ArrowUpRight size={15} /></a>
+        <div className="hero-copy-column">
+          <div className="eyebrow">KING HOLDING <span className="eyebrow-divider">/</span> INVESTMENT PORTFOLIO</div>
+          <h1>Investing with<br /><em>a long-term view.</em></h1>
+          <p className="hero-copy">A personal investment portfolio built around selected businesses and patient ownership.</p>
+          <a href="#portfolio" className="text-link">View portfolio <ArrowUpRight size={15} /></a>
+          <div className="hero-note">PORTFOLIO INFORMATION · UPDATED 1 DECEMBER 2026</div>
         </div>
-        <div className="hero-visual" aria-label="Cinematic footage of a modern glass office building">
+        <div className="hero-visual" aria-label="Modern glass office building">
           <video autoPlay muted loop playsInline preload="metadata" poster="https://images.pexels.com/videos/8783209/pexels-photo-8783209.jpeg?auto=compress&amp;dpr=1&amp;h=750&amp;w=1260">
             <source src="https://videos.pexels.com/video-files/8783209/8783209-hd_1920_1080_30fps.mp4" type="video/mp4" />
           </video>
-          <div className="visual-shade" />
-          <div className="visual-caption"><span>01 / ARCHITECTURE &amp; PERSPECTIVE</span><span>BUILT FOR THE LONG RUN</span></div>
         </div>
-        <div className="hero-index">EST. FOR THE LONG RUN <span>INDEPENDENT · DISCIPLINED · LONG-TERM</span></div>
       </section>
 
 
       <section className="portfolio section" id="portfolio">
         <div className="section-heading">
           <div>
-            <div className="section-kicker">02 — SELECTED HOLDINGS</div>
+            <div className="section-kicker">01 — PORTFOLIO</div>
             <h2>Portfolio overview</h2>
           </div>
           <span className="muted-note">As of {portfolioAsOf}</span>
@@ -76,7 +74,7 @@ export default function Home() {
       </section>
 
       <section className="performance section" id="performance">
-        <div className="section-kicker">02 — PERFORMANCE</div>
+        <div className="section-kicker">03 — PERFORMANCE</div>
         <div className="performance-heading"><div><h2>Performance<br /><em>at a glance.</em></h2><p className="performance-copy">Unrealized return by current holding, calculated from Webull average cost and latest quoted price.</p></div><span className="webull-tag">● WEBULL DATA</span></div>
         <div className="performance-summary performance-summary-single">
           <div><small>INDICATIVE PORTFOLIO RETURN</small><strong>+15.92%</strong><span>Current holdings vs. displayed average cost</span></div>
