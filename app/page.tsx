@@ -37,17 +37,18 @@ export default function Home() {
       </header>
 
       <section className="hero">
-        <div className="hero-copy-column">
-          <div className="eyebrow">KING HOLDING <span className="eyebrow-divider">/</span> INVESTMENT PORTFOLIO</div>
-          <h1>Investing with<br /><em>a long-term view.</em></h1>
-          <p className="hero-copy">A personal investment portfolio built around selected businesses and patient ownership.</p>
-          <a href="#portfolio" className="text-link">View portfolio <ArrowUpRight size={15} /></a>
-          <div className="hero-note">PORTFOLIO INFORMATION · UPDATED 1 DECEMBER 2026</div>
-        </div>
         <div className="hero-visual" aria-label="Modern glass office building">
           <video autoPlay muted loop playsInline preload="metadata" poster="https://images.pexels.com/videos/8783209/pexels-photo-8783209.jpeg?auto=compress&amp;dpr=1&amp;h=750&amp;w=1260">
             <source src="https://videos.pexels.com/video-files/8783209/8783209-hd_1920_1080_30fps.mp4" type="video/mp4" />
           </video>
+          <div className="hero-overlay" />
+          <div className="hero-copy-column">
+            <div className="eyebrow">KING HOLDING <span className="eyebrow-divider">/</span> INVESTMENT PORTFOLIO</div>
+            <h1>LONG-TERM<br /><em>CONVICTION.</em></h1>
+            <p className="hero-copy">Independent thinking. Disciplined ownership. A patient approach to building lasting value.</p>
+            <a href="#portfolio" className="text-link">Explore portfolio <ArrowUpRight size={15} /></a>
+          </div>
+          <div className="hero-note">PORTFOLIO INFORMATION · UPDATED 1 DECEMBER 2026 <span>SCROLL TO EXPLORE ↓</span></div>
         </div>
       </section>
 
