@@ -10,10 +10,14 @@ const nav = [
   ["Journal", "#journal"]
 ];
 
+const portfolioAsOf = "1 December 2026";
 const holdings = [
-  { ticker: "—", name: "Portfolio company", sector: "To be updated", weight: "—" },
-  { ticker: "—", name: "Portfolio company", sector: "To be updated", weight: "—" },
-  { ticker: "—", name: "Portfolio company", sector: "To be updated", weight: "—" }
+  { ticker: "CB", name: "Chubb Limited", sector: "Insurance", weight: "29.21%" },
+  { ticker: "PDD", name: "PDD Holdings", sector: "E-commerce", weight: "16.76%" },
+  { ticker: "BRK.B", name: "Berkshire Hathaway", sector: "Diversified holding company", weight: "16.17%" },
+  { ticker: "TME", name: "Tencent Music Entertainment", sector: "Music streaming & entertainment", weight: "13.51%" },
+  { ticker: "SIRI", name: "Sirius XM Holdings", sector: "Audio entertainment", weight: "12.70%" },
+  { ticker: "LEN", name: "Lennar Corporation", sector: "Homebuilding", weight: "11.66%" }
 ];
 
 export default function Home() {
@@ -64,19 +68,19 @@ export default function Home() {
             <div className="section-kicker">02 — SELECTED HOLDINGS</div>
             <h2>Portfolio overview</h2>
           </div>
-          <span className="muted-note">Public portfolio disclosure</span>
+          <span className="muted-note">As of {portfolioAsOf}</span>
         </div>
         <div className="portfolio-table">
           <div className="table-row table-head"><span>Company</span><span>Business</span><span>Portfolio weight</span></div>
-          {holdings.map((item, index) => (
-            <div className="table-row" key={index}>
+          {holdings.map((item) => (
+            <div className="table-row" key={item.ticker}>
               <span><b>{item.ticker}</b><small>{item.name}</small></span>
               <span>{item.sector}</span>
               <span className="weight">{item.weight}</span>
             </div>
           ))}
         </div>
-        <p className="disclaimer">Portfolio information will be published after the holdings have been confirmed. No personal account details, share quantities, cost basis, or total portfolio value are displayed.</p>
+        <p className="disclaimer">Portfolio weights are calculated from the latest available Webull position quantities and quoted prices retrieved for this update, then normalized across the six disclosed holdings. Share quantities, cost basis, account identifiers, cash balances, and personal account details are not displayed. Figures may change with market prices and account activity.</p>
       </section>
 
       <section className="performance section" id="performance">
