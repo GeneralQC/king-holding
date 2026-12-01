@@ -21,7 +21,7 @@ export default function Home() {
   return (
     <main>
       <header className="topbar">
-        <a className="brand" href="#" aria-label="KING HOLDING home">
+        <a className="brand" href="#" aria-label="KING LONG home">
           <span className="brand-mark">K</span>
           <span>KING <i>HOLDING</i></span>
         </a>
@@ -43,7 +43,7 @@ export default function Home() {
           </video>
           <div className="hero-overlay" />
           <div className="hero-copy-column">
-            <div className="eyebrow">KING HOLDING <span className="eyebrow-divider">/</span> INVESTMENT PORTFOLIO</div>
+            <div className="eyebrow">KING LONG <span className="eyebrow-divider">/</span> INVESTMENT PORTFOLIO</div>
             <h1>LONG-TERM<br /><em>CONVICTION.</em></h1>
             <p className="hero-copy">Independent thinking. Disciplined ownership. A patient approach to building lasting value.</p>
             <a href="#portfolio" className="text-link">Explore portfolio <ArrowUpRight size={15} /></a>
@@ -119,7 +119,7 @@ export default function Home() {
           <div className="footer-message">Capital allocated<br />with conviction.</div>
           <a className="footer-contact" href="https://x.com/b_phirawat" target="_blank" rel="noreferrer">X / @b_phirawat <ArrowUpRight size={15} /></a>
         </div>
-        <div className="footer-bottom"><span>© {new Date().getFullYear()} KING HOLDING</span><span>LONG-TERM CAPITAL · DISCIPLINED OWNERSHIP</span><span>THAILAND</span></div>
+        <div className="footer-bottom"><span>© {new Date().getFullYear()} KING LONG</span><span>LONG-TERM CAPITAL · DISCIPLINED OWNERSHIP</span><span>THAILAND</span></div>
         <p className="footer-disclaimer">This website is for informational purposes only and does not constitute investment advice, an offer, or a solicitation to buy or sell securities.</p>
       </footer>
     </main>
