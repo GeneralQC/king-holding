@@ -212,3 +212,43 @@ footer{background:#050709;color:#f2f4f6;border-top:1px solid #29313a}
  .table-head{background:#11171d}
  .table-row:not(.table-head):hover{background:#121a21}
 }
+
+
+/* Cleaner section headers, restrained separators, coordinated chart colors */
+.section-title-line{display:flex;align-items:baseline;gap:24px;flex-wrap:wrap}
+.section-title-line .section-kicker{white-space:nowrap;flex:0 0 auto}
+.section-title-line .section-kicker:after{display:none}
+.section-title-line h2{margin:0}
+.portfolio .section-heading{align-items:center}
+.portfolio .section-heading>div{min-width:0}
+.performance-heading{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.performance-heading>div{min-width:0;flex:1}
+.performance-heading .section-title-line{margin-bottom:14px}
+.performance-heading .section-title-line h2{font-size:clamp(34px,4.2vw,54px);text-transform:none;letter-spacing:-.045em}
+.performance-heading .section-kicker{margin:0}
+.performance-copy{margin-top:0}
+.webull-tag{align-self:center}
+.section{border-top:0}
+.portfolio-table{border-top:0}
+.table-row{border-bottom:1px solid rgba(150,170,188,.17)}
+.table-head{border-bottom:1px solid rgba(150,170,188,.3)}
+.performance-summary{border-top:1px solid rgba(150,170,188,.28);border-bottom:0}
+.performance-summary>div{padding:20px 0}
+.chart-card{border:0;border-radius:3px;background:#111820}
+.chart-title{border-bottom:0;margin-bottom:14px;padding-bottom:4px}
+.bar-track{background:#26323d;border-radius:2px}
+.bar-positive{background:linear-gradient(90deg,#6f96b5,#b4cbdc)}
+.bar-negative{background:#87939e}
+.bar-row strong.positive{color:#b7d2e5}
+.bar-row strong.negative{color:#aeb8c1}
+footer{border-top:0}
+.footer-bottom{border-top:1px solid rgba(190,205,218,.16)}
+@media(max-width:760px){
+ .section-title-line{align-items:flex-start;gap:10px;flex-direction:column}
+ .section-title-line h2{font-size:36px}
+ .performance-heading{align-items:flex-start;flex-direction:column}
+ .performance-heading .section-title-line{gap:10px}
+ .performance-heading .section-title-line h2{font-size:38px}
+ .webull-tag{align-self:flex-start}
+ .portfolio .section-heading{align-items:flex-start}
+}
