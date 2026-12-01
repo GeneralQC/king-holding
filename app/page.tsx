@@ -44,7 +44,7 @@ export default function Home() {
           <a href="#portfolio" className="text-link">Explore our portfolio <ArrowUpRight size={15} /></a>
         </div>
         <div className="hero-visual" aria-label="Cinematic footage of a modern glass office building">
-          <video autoPlay muted loop playsInline preload="metadata" poster="https://images.pexels.com/videos/8783209/pexels-photo-8783209.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600">
+          <video autoPlay muted loop playsInline preload="metadata" poster="https://images.pexels.com/videos/8783209/pexels-photo-8783209.jpeg?auto=compress&amp;dpr=1&amp;h=750&amp;w=1260">
             <source src="https://videos.pexels.com/video-files/8783209/8783209-hd_1920_1080_30fps.mp4" type="video/mp4" />
           </video>
           <div className="visual-shade" />
