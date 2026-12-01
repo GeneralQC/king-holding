@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Menu, X, ChevronDown } from "lucide-react";
 
-const nav = [["Portfolio overview", "#portfolio"], ["Performance", "#performance"]];
+const nav = [["Portfolio", "#portfolio"]];
 
 const portfolioAsOf = "1 December 2026";
 const holdings = [
@@ -71,7 +71,7 @@ export default function Home() {
                 {holdings.map((item, index) => (
                   <div className="legend-item" key={item.ticker}>
                     <span className="legend-swatch" style={{ background: ["#9bbbd4", "#7599b5", "#587b98", "#42627e", "#b5c7d5", "#344b60"][index] }} />
-                    <span className="company-logo"><img src={`https://www.google.com/s2/favicons?domain=${item.domain}&sz=128`} alt="" /></span>
+                    <span className="company-logo"><b>{item.ticker.slice(0, 2)}</b><img src={`https://www.google.com/s2/favicons?domain=${item.domain}&sz=128`} alt="" onError={(event) => { event.currentTarget.style.display = "none"; }} /></span>
                     <span className="legend-company"><b>{item.ticker}</b><small>{item.name}</small></span>
                     <strong>{item.weight.toFixed(2)}%</strong>
                   </div>
@@ -80,6 +80,7 @@ export default function Home() {
             </div>
           </div>
           <div className="returns-panel">
+            <div className="combined-performance"><small>INDICATIVE PORTFOLIO RETURN</small><strong>+15.92%</strong><span>Current holdings vs. displayed average cost</span></div>
             <div className="visual-label">UNREALIZED RETURN BY HOLDING</div>
             <div className="returns-caption">Return versus average cost · %</div>
             {holdings.map((item) => (
@@ -92,15 +93,6 @@ export default function Home() {
         </div>
         <p className="disclaimer">Portfolio weights are calculated from the latest available Webull position quantities and quoted prices retrieved for this update, then normalized across the six disclosed holdings. Share quantities, cost basis, account identifiers, cash balances, and personal account details are not displayed. Figures may change with market prices and account activity.</p>
       </section>
-
-      <section className="performance section" id="performance">
-        <div className="performance-heading"><div><div className="section-title-line"><div className="section-kicker">02 / PERFORMANCE</div><h2>Portfolio performance</h2></div><p className="performance-copy">Unrealized return by current holding, calculated from Webull average cost and latest quoted price.</p></div><span className="webull-tag">● WEBULL DATA</span></div>
-        <div className="performance-summary performance-summary-single">
-          <div><small>INDICATIVE PORTFOLIO RETURN</small><strong>+15.92%</strong><span>Current holdings vs. displayed average cost</span></div>
-        </div>
-        <p className="disclaimer">This is the unrealized return of currently held positions, not the account's historical time-weighted or money-weighted return. Closed positions, dividends, fees, deposits, and withdrawals are excluded. Historical compounding (CAGR) will be displayed when complete account history is available.</p>
-      </section>
-
 
       <footer id="contact">
         <div className="footer-top">
