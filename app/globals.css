@@ -295,3 +295,16 @@ footer{border-top:0}
  .legend-item{grid-template-columns:6px 27px minmax(0,1fr) auto}
  .legend-company small{font-size:9px}
 }
+
+
+/* Integrated portfolio performance block */
+.combined-performance{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:0 0 25px;margin:0 0 27px;border-bottom:1px solid rgba(150,170,188,.18)}
+.combined-performance small{font:500 9px var(--mono);letter-spacing:.13em;color:#9eafbd}
+.combined-performance strong{font-size:clamp(38px,4vw,52px);font-weight:500;line-height:1;letter-spacing:-.05em;color:#e7f0f6}
+.combined-performance span{font-size:11px;color:#8998a4}
+.company-logo{position:relative}
+.company-logo b{position:absolute;inset:0;display:grid;place-items:center;font:600 8px var(--mono);color:#263b4c}
+.company-logo img{position:relative;z-index:1;background:#f2f4f6;border-radius:50%}
+@media(max-width:980px){
+ .combined-performance{padding-bottom:20px;margin-bottom:23px}
+}
