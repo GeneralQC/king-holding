@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "KING HOLDING | Long-term Capital",
-  description: "A private investment holding company focused on long-term value creation."
+  title: "KING LONG | Investment Portfolio",
+  description: "KING LONG investment portfolio, holdings allocation, and performance information."
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
