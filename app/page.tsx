@@ -43,9 +43,9 @@ export default function Home() {
 
       <section className="hero">
         <div className="eyebrow"><span className="eyebrow-line" /> PRIVATE INVESTMENT HOLDING</div>
-        <h1>Investing with a<br /><em>long-term</em> perspective.</h1>
+        <h1>Capital with a<br /><em>long-term conviction.</em></h1>
         <div className="hero-bottom">
-          <p className="hero-copy">We seek to compound capital through ownership of enduring businesses, disciplined decisions, and a patient investment horizon.</p>
+          <p className="hero-copy">Independent thinking. Disciplined ownership. A patient approach to building lasting value.</p>
           <a href="#philosophy" className="text-link">Discover our approach <ArrowUpRight size={15} /></a>
         </div>
         <div className="hero-index">EST. FOR THE LONG RUN <span>01 / 04</span></div>
@@ -87,15 +87,15 @@ export default function Home() {
         <div className="section-kicker">03 — PERFORMANCE</div>
         <div className="performance-grid">
           <div>
-            <h2>Measured over<br /><em>meaningful time.</em></h2>
+            <h2>Progress measured<br /><em>with discipline.</em></h2>
             <p className="performance-copy">Investment performance will be reported periodically, with a focus on transparency and consistency.</p>
           </div>
           <div className="performance-panel">
-            <div className="panel-label">PERFORMANCE DATA</div>
+            <div className="panel-label">CURRENT HOLDINGS SNAPSHOT</div>
             <div className="panel-value">—<small>%</small></div>
-            <div className="panel-foot"><span>Awaiting first published report</span><span>Not yet available</span></div>
+            <div className="panel-foot"><span>Current unrealized return</span><span>+15.92% indicative</span></div>
             <div className="panel-rule" />
-            <p>Figures will be updated following review and approval of the monthly performance report.</p>
+            <p>Current positions versus displayed average cost. Indicative only; excludes realized trades, dividends, fees, and external cash flows. Historical CAGR will be added when sufficient account history is available.</p>
           </div>
         </div>
       </section>
