@@ -252,3 +252,46 @@ footer{border-top:0}
  .webull-tag{align-self:flex-start}
  .portfolio .section-heading{align-items:flex-start}
 }
+
+
+/* Portfolio overview: allocation donut + holding returns side by side */
+.portfolio-visual{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr);gap:54px;align-items:start;margin-top:8px}
+.visual-label{font:500 10px var(--mono);letter-spacing:.14em;color:#a8bac9;margin-bottom:24px}
+.allocation-content{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:center}
+.donut-chart{width:210px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative;flex:none}
+.donut-chart:before{content:"";position:absolute;inset:17%;border-radius:50%;background:#0b0f13}
+.donut-center{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px}
+.donut-center small,.donut-center span{font:9px var(--mono);letter-spacing:.13em;color:#94a4b1}
+.donut-center strong{font-size:42px;line-height:1;font-weight:500;letter-spacing:-.05em;color:#f2f4f6}
+.allocation-legend{display:flex;flex-direction:column;gap:14px;min-width:0}
+.legend-item{display:grid;grid-template-columns:7px 27px minmax(0,1fr) auto;align-items:center;gap:10px}
+.legend-swatch{width:3px;height:29px;border-radius:4px}
+.company-logo{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#f2f4f6;overflow:hidden}
+.company-logo img{width:19px;height:19px;object-fit:contain}
+.legend-company{display:flex;flex-direction:column;gap:2px;min-width:0}
+.legend-company b{font:500 11px var(--mono);color:#eaf0f4}
+.legend-company small{font-size:10px;color:#8796a2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.legend-item>strong{font:500 11px var(--mono);color:#c9d9e5}
+.returns-panel{padding-left:30px;border-left:1px solid rgba(150,170,188,.17)}
+.returns-caption{font-size:11px;color:#8796a2;margin:-13px 0 27px}
+.holding-return{margin:0 0 24px}
+.holding-return-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+.holding-return-top b{font:500 11px var(--mono);color:#dce6ed}
+.holding-return-top strong{font:500 12px var(--mono)}
+.return-track{height:6px;background:#26323d;border-radius:5px;overflow:hidden}
+.return-track span{display:block;height:100%;border-radius:5px}
+.return-positive{background:linear-gradient(90deg,#587b98,#b6cbdc)}
+.return-negative{background:#8b969f}
+.portfolio .disclaimer{margin-top:38px}
+@media(max-width:980px){
+ .portfolio-visual{grid-template-columns:1fr;gap:42px}
+ .returns-panel{padding:30px 0 0;border-left:0;border-top:1px solid rgba(150,170,188,.17)}
+}
+@media(max-width:600px){
+ .allocation-content{grid-template-columns:1fr;justify-items:center;gap:28px}
+ .donut-chart{width:190px}
+ .allocation-legend{width:100%}
+ .returns-panel{padding-top:27px}
+ .legend-item{grid-template-columns:6px 27px minmax(0,1fr) auto}
+ .legend-company small{font-size:9px}
+}
