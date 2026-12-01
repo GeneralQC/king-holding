@@ -7,12 +7,12 @@ const nav = [["Portfolio overview", "#portfolio"], ["Performance", "#performance
 
 const portfolioAsOf = "1 December 2026";
 const holdings = [
-  { ticker: "CB", name: "Chubb Limited", sector: "Insurance", weight: "29.21%" },
-  { ticker: "PDD", name: "PDD Holdings", sector: "E-commerce", weight: "16.76%" },
-  { ticker: "BRK.B", name: "Berkshire Hathaway", sector: "Diversified holding company", weight: "16.17%" },
-  { ticker: "TME", name: "Tencent Music Entertainment", sector: "Music streaming & entertainment", weight: "13.51%" },
-  { ticker: "SIRI", name: "Sirius XM Holdings", sector: "Audio entertainment", weight: "12.70%" },
-  { ticker: "LEN", name: "Lennar Corporation", sector: "Homebuilding", weight: "11.66%" }
+  { ticker: "CB", name: "Chubb Limited", sector: "Insurance", weight: 29.21, value: 24.29, domain: "chubb.com" },
+  { ticker: "PDD", name: "PDD Holdings", sector: "E-commerce", weight: 16.76, value: 4.92, domain: "pddholdings.com" },
+  { ticker: "BRK.B", name: "Berkshire Hathaway", sector: "Diversified holding company", weight: 16.17, value: 13.18, domain: "berkshirehathaway.com" },
+  { ticker: "TME", name: "Tencent Music Entertainment", sector: "Music streaming & entertainment", weight: 13.51, value: 13.21, domain: "tencentmusic.com" },
+  { ticker: "SIRI", name: "Sirius XM Holdings", sector: "Audio entertainment", weight: 12.70, value: 48.93, domain: "siriusxm.com" },
+  { ticker: "LEN", name: "Lennar Corporation", sector: "Homebuilding", weight: 11.66, value: -3.26, domain: "lennar.com" }
 ];
 
 export default function Home() {
@@ -60,15 +60,35 @@ export default function Home() {
           </div>
           <span className="muted-note">As of {portfolioAsOf}</span>
         </div>
-        <div className="portfolio-table">
-          <div className="table-row table-head"><span>Company</span><span>Business</span><span>Portfolio weight</span></div>
-          {holdings.map((item) => (
-            <div className="table-row" key={item.ticker}>
-              <span><b>{item.ticker}</b><small>{item.name}</small></span>
-              <span>{item.sector}</span>
-              <span className="weight">{item.weight}</span>
+        <div className="portfolio-visual">
+          <div className="allocation-panel">
+            <div className="visual-label">PORTFOLIO ALLOCATION</div>
+            <div className="allocation-content">
+              <div className="donut-chart" role="img" aria-label="Portfolio allocation by holding" style={{ background: "conic-gradient(#9bbbd4 0% 29.21%, #7599b5 29.21% 45.97%, #587b98 45.97% 62.14%, #42627e 62.14% 75.65%, #b5c7d5 75.65% 88.35%, #344b60 88.35% 100%)" }}>
+                <div className="donut-center"><small>HOLDINGS</small><strong>06</strong><span>COMPANIES</span></div>
+              </div>
+              <div className="allocation-legend">
+                {holdings.map((item, index) => (
+                  <div className="legend-item" key={item.ticker}>
+                    <span className="legend-swatch" style={{ background: ["#9bbbd4", "#7599b5", "#587b98", "#42627e", "#b5c7d5", "#344b60"][index] }} />
+                    <span className="company-logo"><img src={`https://www.google.com/s2/favicons?domain=${item.domain}&sz=128`} alt="" /></span>
+                    <span className="legend-company"><b>{item.ticker}</b><small>{item.name}</small></span>
+                    <strong>{item.weight.toFixed(2)}%</strong>
+                  </div>
+                ))}
+              </div>
             </div>
-          ))}
+          </div>
+          <div className="returns-panel">
+            <div className="visual-label">UNREALIZED RETURN BY HOLDING</div>
+            <div className="returns-caption">Return versus average cost · %</div>
+            {holdings.map((item) => (
+              <div className="holding-return" key={item.ticker}>
+                <div className="holding-return-top"><b>{item.ticker}</b><strong className={item.value < 0 ? "negative" : "positive"}>{item.value > 0 ? "+" : ""}{item.value.toFixed(2)}%</strong></div>
+                <div className="return-track"><span className={item.value < 0 ? "return-negative" : "return-positive"} style={{ width: (Math.abs(item.value) / 50 * 100) + "%" }} /></div>
+              </div>
+            ))}
+          </div>
         </div>
         <p className="disclaimer">Portfolio weights are calculated from the latest available Webull position quantities and quoted prices retrieved for this update, then normalized across the six disclosed holdings. Share quantities, cost basis, account identifiers, cash balances, and personal account details are not displayed. Figures may change with market prices and account activity.</p>
       </section>
@@ -77,16 +97,6 @@ export default function Home() {
         <div className="performance-heading"><div><div className="section-title-line"><div className="section-kicker">02 / PERFORMANCE</div><h2>Portfolio performance</h2></div><p className="performance-copy">Unrealized return by current holding, calculated from Webull average cost and latest quoted price.</p></div><span className="webull-tag">● WEBULL DATA</span></div>
         <div className="performance-summary performance-summary-single">
           <div><small>INDICATIVE PORTFOLIO RETURN</small><strong>+15.92%</strong><span>Current holdings vs. displayed average cost</span></div>
-        </div>
-        <div className="chart-card"><div className="chart-title"><b>Return by holding</b><small>Unrealized return · percent · Webull snapshot 1 Dec 2026</small></div>
-          {[
-            { ticker: "CB", value: 24.29 },
-            { ticker: "PDD", value: 4.92 },
-            { ticker: "BRK.B", value: 13.18 },
-            { ticker: "TME", value: 13.21 },
-            { ticker: "SIRI", value: 48.93 },
-            { ticker: "LEN", value: -3.26 }
-          ].map(({ ticker, value }) => <div className="bar-row" key={ticker}><b>{ticker}</b><div className="bar-track"><span className={value < 0 ? "bar-negative" : "bar-positive"} style={{ width: (Math.abs(value) / 50 * 100) + "%" }} /></div><strong className={value < 0 ? "negative" : "positive"}>{value > 0 ? "+" : ""}{value.toFixed(2)}%</strong></div>)}
         </div>
         <p className="disclaimer">This is the unrealized return of currently held positions, not the account's historical time-weighted or money-weighted return. Closed positions, dividends, fees, deposits, and withdrawals are excluded. Historical compounding (CAGR) will be displayed when complete account history is available.</p>
       </section>
