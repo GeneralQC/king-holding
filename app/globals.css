@@ -219,3 +219,7 @@ footer{padding:54px max(6.5%,calc((100vw - 1320px)/2)) 24px;background:#e9f0f7}
   .hero-visual video{display:none}
   .hero-visual{background:#174f85}
 }
+
+/* Single-metric performance summary */
+.performance-summary-single{grid-template-columns:1fr;max-width:560px}
+.performance-summary-single>div+div{border-left:0}
