@@ -23,7 +23,7 @@ export default function Home() {
       <header className="topbar">
         <a className="brand" href="#" aria-label="KING LONG home">
           <span className="brand-mark">K</span>
-          <span>KING <i>HOLDING</i></span>
+          <span>KING <i>LONG</i></span>
         </a>
         <nav className={menuOpen ? "nav nav-open" : "nav"}>
           {nav.map(([label, href]) => (
@@ -115,7 +115,7 @@ export default function Home() {
       </section>
       <footer id="contact">
         <div className="footer-top">
-          <div className="brand footer-brand"><span className="brand-mark">K</span><span>KING <i>HOLDING</i></span></div>
+          <div className="brand footer-brand"><span className="brand-mark">K</span><span>KING <i>LONG</i></span></div>
           <div className="footer-message">Capital allocated<br />with conviction.</div>
           <a className="footer-contact" href="https://x.com/b_phirawat" target="_blank" rel="noreferrer">X / @b_phirawat <ArrowUpRight size={15} /></a>
         </div>
