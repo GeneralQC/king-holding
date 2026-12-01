@@ -77,8 +77,13 @@ export default function Home() {
         </div>
         <div className="chart-card"><div className="chart-title"><b>Return by holding</b><small>Unrealized return · percent · Webull snapshot 1 Dec 2026</small></div>
           {[
-            ["CB",24.29],["PDD",4.92],["BRK.B",13.18],["TME",13.21],["SIRI",48.93],["LEN",-3.26]
-          ].map(([ticker,value])=><div className="bar-row" key={ticker}><b>{ticker}</b><div className="bar-track"><span className={value<0?"bar-negative":"bar-positive"} style={{width:(Math.abs(value)/50*100)+"%"}} /></div><strong className={value<0?"negative":"positive"}>{value>0?"+":""}{value.toFixed(2)}%</strong></div>)}
+            { ticker: "CB", value: 24.29 },
+            { ticker: "PDD", value: 4.92 },
+            { ticker: "BRK.B", value: 13.18 },
+            { ticker: "TME", value: 13.21 },
+            { ticker: "SIRI", value: 48.93 },
+            { ticker: "LEN", value: -3.26 }
+          ].map(({ ticker, value }) => <div className="bar-row" key={ticker}><b>{ticker}</b><div className="bar-track"><span className={value < 0 ? "bar-negative" : "bar-positive"} style={{ width: (Math.abs(value) / 50 * 100) + "%" }} /></div><strong className={value < 0 ? "negative" : "positive"}>{value > 0 ? "+" : ""}{value.toFixed(2)}%</strong></div>)}
         </div>
         <p className="disclaimer">This is the unrealized return of currently held positions, not the account's historical time-weighted or money-weighted return. Closed positions, dividends, fees, deposits, and withdrawals are excluded. Historical compounding (CAGR) will be displayed when complete account history is available.</p>
       </section>
