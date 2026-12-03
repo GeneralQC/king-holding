@@ -121,8 +121,8 @@ export default function Home() {
         <div className="performance-intro"><p>Year-to-date comparison against the S&amp;P 500, represented by SPY.</p><span className="webull-tag">SOURCE · WEBULL HISTORICAL DAILY CLOSE</span></div>
         <div className="performance-grid">
           <div className="performance-card"><small>ACTUAL ACCOUNT RETURN</small><strong className="return-unavailable">N/A</strong><span>Complete account transaction history is not available for this period.</span></div>
-          <div className="performance-card"><small>HYPOTHETICAL CURRENT-HOLDINGS RETURN</small><strong className="negative">−4.68%</strong><span>Assumes today’s share quantities were held from 2 January 2026.</span></div>
-          <div className="performance-card"><small>S&amp;P 500 · SPY PROXY</small><strong className="positive">+8.12%</strong><span>SPY price change over the same period.</span></div>
+          <div className="performance-card"><small>HYPOTHETICAL CURRENT-HOLDINGS RETURN</small><strong className="negative">−3.82%</strong><span>Assumes today’s share quantities were held from 2 January 2026.</span></div>
+          <div className="performance-card"><small>S&amp;P 500 · SPY PROXY</small><strong className="positive">+8.32%</strong><span>SPY price change over the same period.</span></div>
         </div>
         <div className="performance-chart">
           <div className="performance-chart-heading"><b>Monthly cumulative performance</b><span>Price return · USD · Base: 31 Dec 2025 = 0%</span></div>
