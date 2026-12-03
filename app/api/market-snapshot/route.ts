@@ -104,7 +104,7 @@ export async function POST(request: NextRequest) {
   history = history.filter((item) => item.marketDate !== snapshot.marketDate);
   history.push(snapshot);
   history.sort((a, b) => a.marketDate.localeCompare(b.marketDate));
-  const historyContent = Buffer.from(JSON.stringify(history, null, 2) + "\\n").toString("base64");
+  const historyContent = Buffer.from(JSON.stringify(history, null, 2) + "\n").toString("base64");
   const historySaved = await fetch(historyUrl, {
     method: "PUT",
     headers: { ...headers, "Content-Type": "application/json" },
