@@ -333,3 +333,22 @@ footer{border-top:0}
 .performance-spread{margin-top:24px;padding-top:18px;border-top:1px solid #303b45;color:#a4afb9;font-size:12px}
 .performance-spread strong{color:#d5e2ec;font-weight:500}
 @media(max-width:760px){.performance-intro{align-items:flex-start;flex-direction:column;margin-top:-8px}.performance-grid{grid-template-columns:1fr;gap:10px}.performance-card{min-height:0;padding:18px}.performance-card strong{font-size:30px}.performance-chart{padding:20px 14px}.performance-chart-heading{align-items:flex-start;flex-direction:column}.performance-bar-row{grid-template-columns:45px minmax(0,1fr) 66px;gap:10px}}
+
+/* Monthly benchmark line chart */
+.line-chart-wrap{width:100%;overflow-x:auto}
+.line-chart{display:block;width:100%;min-width:560px;height:auto;overflow:visible}
+.chart-gridline{stroke:#303b45;stroke-width:1;stroke-dasharray:3 5}
+.chart-axis-label{fill:#8f9eaa;font:10px 'IBM Plex Mono',monospace}
+.chart-line{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.chart-line-king{stroke:#aeb8c1}
+.chart-line-spy{stroke:#8eafc8}
+.chart-dot{stroke:#10161c;stroke-width:2}
+.chart-dot-king{fill:#aeb8c1}
+.chart-dot-spy{fill:#8eafc8}
+.line-chart-legend{display:flex;flex-wrap:wrap;gap:24px;margin-top:18px;padding-top:17px;border-top:1px solid #303b45}
+.line-chart-legend>span{display:flex;align-items:center;gap:8px;color:#cbd5dd;font:10px 'IBM Plex Mono',monospace}
+.line-chart-legend b{font-size:11px;font-weight:500}
+.legend-line{display:inline-block;width:22px;height:3px;border-radius:2px}
+.legend-line-king{background:#aeb8c1}
+.legend-line-spy{background:#8eafc8}
+@media(max-width:760px){.performance-chart{padding:20px 12px}.line-chart{min-width:560px}.line-chart-legend{gap:14px}}
