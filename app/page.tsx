@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ArrowUpRight, Menu, X, ChevronDown } from "lucide-react";
 
 const nav = [["Portfolio", "#portfolio"], ["Performance", "#performance"]];
 
-type MarketSnapshot = { marketDate: string; updatedAt: string; source: string; portfolioReturnPct: number; holdings: { ticker: string; dailyChangePct: number; unrealizedReturnPct: number; weightPct: number }[] };
+const portfolioAsOf = "1 December 2026";
 const holdings = [
   { ticker: "CB", name: "Chubb Limited", sector: "Insurance", weight: 29.21, value: 24.29, domain: "chubb.com" },
   { ticker: "PDD", name: "PDD Holdings", sector: "E-commerce", weight: 16.76, value: 4.92, domain: "pddholdings.com" },
@@ -36,25 +36,6 @@ const linePath = (key: "king" | "spy") => monthlyPerformance.map((point, index) 
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [marketSnapshot, setMarketSnapshot] = useState<MarketSnapshot | null>(null);
-
-  useEffect(() => {
-    fetch("/api/market-snapshot", { cache: "no-store" })
-      .then((response) => response.ok ? response.json() : null)
-      .then((data) => { if (data?.marketDate && Array.isArray(data.holdings)) setMarketSnapshot(data); })
-      .catch(() => setMarketSnapshot(null));
-  }, []);
-
-  const snapshotFor = (ticker: string) => marketSnapshot?.holdings.find((item) => item.ticker === ticker);
-  const allocationGradient = marketSnapshot ? (() => {
-    const colors = ["#9bbbd4", "#7599b5", "#587b98", "#42627e", "#b5c7d5", "#344b60"];
-    let cumulative = 0;
-    return `conic-gradient(${marketSnapshot.holdings.map((item, index) => {
-      const start = cumulative;
-      cumulative += item.weightPct;
-      return `${colors[index]} ${start}% ${cumulative}%`;
-    }).join(", ")})`;
-  })() : "conic-gradient(#9bbbd4 0% 29.21%, #7599b5 29.21% 45.97%, #587b98 45.97% 62.14%, #42627e 62.14% 75.65%, #b5c7d5 75.65% 88.35%, #344b60 88.35% 100%)";
 
   return (
     <main>
@@ -86,7 +67,7 @@ export default function Home() {
             <p className="hero-copy">Independent thinking. Disciplined ownership. A patient approach to building lasting value.</p>
             <a href="#portfolio" className="text-link">Explore portfolio <ArrowUpRight size={15} /></a>
           </div>
-          <div className="hero-note">PORTFOLIO INFORMATION · {marketSnapshot ? `CLOSING DATA ${marketSnapshot.marketDate}` : "AWAITING VERIFIED CLOSING DATA"} <span>SCROLL TO EXPLORE ↓</span></div>
+          <div className="hero-note">PORTFOLIO INFORMATION · UPDATED 1 DECEMBER 2026 <span>SCROLL TO EXPLORE ↓</span></div>
         </div>
       </section>
 
@@ -96,13 +77,13 @@ export default function Home() {
           <div>
             <div className="section-title-line"><div className="section-kicker">01 / PORTFOLIO</div><h2>Portfolio overview</h2></div>
           </div>
-          <span className="muted-note">{marketSnapshot ? `Closing data · ${marketSnapshot.marketDate}` : "Closing data unavailable"}</span>
+          <span className="muted-note">As of {portfolioAsOf}</span>
         </div>
         <div className="portfolio-visual">
           <div className="allocation-panel">
             <div className="visual-label">PORTFOLIO ALLOCATION</div>
             <div className="allocation-content">
-              <div className="donut-chart" role="img" aria-label="Portfolio allocation by holding" style={{ background: allocationGradient }}>
+              <div className="donut-chart" role="img" aria-label="Portfolio allocation by holding" style={{ background: "conic-gradient(#9bbbd4 0% 29.21%, #7599b5 29.21% 45.97%, #587b98 45.97% 62.14%, #42627e 62.14% 75.65%, #b5c7d5 75.65% 88.35%, #344b60 88.35% 100%)" }}>
                 <div className="donut-center"><small>HOLDINGS</small><strong>06</strong><span>COMPANIES</span></div>
               </div>
               <div className="allocation-legend">
@@ -111,28 +92,25 @@ export default function Home() {
                     <span className="legend-swatch" style={{ background: ["#9bbbd4", "#7599b5", "#587b98", "#42627e", "#b5c7d5", "#344b60"][index] }} />
                     <span className="company-logo"><b>{item.ticker.slice(0, 2)}</b><img src={`https://www.google.com/s2/favicons?domain=${item.domain}&sz=128`} alt="" onError={(event) => { event.currentTarget.style.display = "none"; }} /></span>
                     <span className="legend-company"><b>{item.ticker}</b><small>{item.name}</small></span>
-                    <strong>{snapshotFor(item.ticker)?.weightPct.toFixed(2) ?? "—"}{snapshotFor(item.ticker) ? "%" : ""}</strong>
+                    <strong>{item.weight.toFixed(2)}%</strong>
                   </div>
                 ))}
               </div>
             </div>
           </div>
           <div className="returns-panel">
-            <div className="combined-performance"><small>INDICATIVE PORTFOLIO RETURN</small><strong>{marketSnapshot ? `${marketSnapshot.portfolioReturnPct > 0 ? "+" : ""}${marketSnapshot.portfolioReturnPct.toFixed(2)}%` : "—"}</strong><span>{marketSnapshot ? `Calculated from confirmed closing prices · ${marketSnapshot.marketDate}` : "Awaiting a validated Webull positions export and closing prices"}</span></div>
+            <div className="combined-performance"><small>INDICATIVE PORTFOLIO RETURN</small><strong>+15.92%</strong><span>Current holdings vs. displayed average cost</span></div>
             <div className="visual-label">UNREALIZED RETURN BY HOLDING</div>
-            <div className="returns-caption">Return versus average cost · Recalculated from latest confirmed close</div>
-            {holdings.map((item) => {
-              const daily = snapshotFor(item.ticker);
-              return (
-                <div className="holding-return" key={item.ticker}>
-                  <div className="holding-return-top"><b>{item.ticker} <span className="muted-note">{daily ? `Daily ${daily.dailyChangePct > 0 ? "+" : ""}${daily.dailyChangePct.toFixed(2)}% · Close confirmed` : "Closing data unavailable"}</span></b><strong className={daily ? (daily.unrealizedReturnPct < 0 ? "negative" : "positive") : "return-unavailable"}>{daily ? `${daily.unrealizedReturnPct > 0 ? "+" : ""}${daily.unrealizedReturnPct.toFixed(2)}%` : "N/A"}</strong></div>
-                  <div className="return-track"><span className={daily && daily.unrealizedReturnPct < 0 ? "return-negative" : "return-positive"} style={{ width: daily ? (Math.min(Math.abs(daily.unrealizedReturnPct), 50) / 50 * 100) + "%" : "0%" }} /></div>
-                </div>
-              );
-            })}
+            <div className="returns-caption">Return versus average cost · %</div>
+            {holdings.map((item) => (
+              <div className="holding-return" key={item.ticker}>
+                <div className="holding-return-top"><b>{item.ticker}</b><strong className={item.value < 0 ? "negative" : "positive"}>{item.value > 0 ? "+" : ""}{item.value.toFixed(2)}%</strong></div>
+                <div className="return-track"><span className={item.value < 0 ? "return-negative" : "return-positive"} style={{ width: (Math.abs(item.value) / 50 * 100) + "%" }} /></div>
+              </div>
+            ))}
           </div>
         </div>
-        <p className="disclaimer">Closing prices and daily returns are shown only after a complete six-holding Webull export has been validated. Portfolio weights and unrealized return are calculated server-side from position quantities and average costs; private quantities, cost basis, account identifiers and cash balances are never published. {marketSnapshot ? `Source: ${marketSnapshot.source} · Updated ${new Date(marketSnapshot.updatedAt).toLocaleString("en-GB", { timeZone: "Asia/Bangkok" })} Bangkok time.` : "No verified closing-price snapshot is currently published."}</p>
+        <p className="disclaimer">Portfolio weights are calculated from the latest available Webull position quantities and quoted prices retrieved for this update, then normalized across the six disclosed holdings. Share quantities, cost basis, account identifiers, cash balances, and personal account details are not displayed. Figures may change with market prices and account activity.</p>
       </section>
 
       <section className="performance section" id="performance">
