@@ -1,58 +1,73 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowUpRight, Menu, X, ChevronDown } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+
+type DailyPoint = { date: string; king: number; spy: number };
+type MarketData = {
+  asOf: string;
+  baseDate: string;
+  generatedAt: string;
+  methodology: string;
+  symbols: Record<string, { close: number; previousClose: number }>;
+  performance: DailyPoint[];
+};
 
 const nav = [["Portfolio", "#portfolio"], ["Performance", "#performance"]];
-
-const portfolioAsOf = "1 December 2026";
 const holdings = [
-  { ticker: "CB", name: "Chubb Limited", sector: "Insurance", weight: 29.21, value: 24.29, domain: "chubb.com" },
-  { ticker: "PDD", name: "PDD Holdings", sector: "E-commerce", weight: 16.76, value: 4.92, domain: "pddholdings.com" },
-  { ticker: "BRK.B", name: "Berkshire Hathaway", sector: "Diversified holding company", weight: 16.17, value: 13.18, domain: "berkshirehathaway.com" },
-  { ticker: "TME", name: "Tencent Music Entertainment", sector: "Music streaming & entertainment", weight: 13.51, value: 13.21, domain: "tencentmusic.com" },
-  { ticker: "SIRI", name: "Sirius XM Holdings", sector: "Audio entertainment", weight: 12.70, value: 48.93, domain: "siriusxm.com" },
-  { ticker: "LEN", name: "Lennar Corporation", sector: "Homebuilding", weight: 11.66, value: -3.26, domain: "lennar.com" }
+  { ticker: "CB", name: "Chubb Limited", weight: 29.21, domain: "chubb.com" },
+  { ticker: "PDD", name: "PDD Holdings", weight: 16.76, domain: "pddholdings.com" },
+  { ticker: "BRK.B", name: "Berkshire Hathaway", weight: 16.17, domain: "berkshirehathaway.com", symbol: "BRK-B" },
+  { ticker: "TME", name: "Tencent Music Entertainment", weight: 13.51, domain: "tencentmusic.com" },
+  { ticker: "SIRI", name: "Sirius XM Holdings", weight: 12.70, domain: "siriusxm.com" },
+  { ticker: "LEN", name: "Lennar Corporation", weight: 11.66, domain: "lennar.com" }
 ];
-
-
-const monthlyPerformance = [
-  { month: "Dec ’25", king: 0.00, spy: 0.00 },
-  { month: "Jan", king: -2.98, spy: 1.47 },
-  { month: "Feb", king: -0.81, spy: 0.60 },
-  { month: "Mar", king: -12.69, spy: -4.37 },
-  { month: "Apr", king: -11.09, spy: 5.68 },
-  { month: "May", king: -13.99, spy: 11.24 },
-  { month: "Jun", king: -13.55, spy: 10.09 },
-  { month: "Jul", king: -9.86, spy: 10.13 },
-  { month: "Aug", king: -13.50, spy: 13.08 },
-  { month: "Sep", king: -17.31, spy: 12.71 },
-  { month: "Oct", king: -10.52, spy: 11.69 },
-  { month: "Nov", king: -3.82, spy: 8.32 },
-];
-const chartX = (index: number) => 48 + (index * 704) / (monthlyPerformance.length - 1);
-const chartY = (value: number) => 18 + ((15 - value) / 35) * 214;
-const linePath = (key: "king" | "spy") => monthlyPerformance.map((point, index) => `${index === 0 ? "M" : "L"} ${chartX(index)} ${chartY(point[key])}`).join(" ");
+const formatDate = (date: string) => new Date(date + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const pct = (value: number) => `${value > 0 ? "+" : ""}${value.toFixed(2)}%`;
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [market, setMarket] = useState<MarketData | null>(null);
+  const [marketError, setMarketError] = useState("");
+  useEffect(() => {
+    let active = true;
+    fetch("/data/market-history.json", { cache: "no-store" })
+      .then(async response => {
+        if (!response.ok) throw new Error("Daily market data is not available yet.");
+        return response.json();
+      })
+      .then(data => { if (active) setMarket(data); })
+      .catch(error => { if (active) setMarketError(error instanceof Error ? error.message : "Unable to load market data."); });
+    return () => { active = false; };
+  }, []);
+
+  const monthlyPerformance = useMemo(() => {
+    if (!market?.performance?.length) return [];
+    const monthEnds = new Map<string, DailyPoint>();
+    for (const point of market.performance) monthEnds.set(point.date.slice(0, 7), point);
+    return [...monthEnds.values()];
+  }, [market]);
+  const latest = market?.performance?.at(-1);
+  const kingReturn = latest?.king ?? null;
+  const spyReturn = latest?.spy ?? null;
+  const spread = kingReturn !== null && spyReturn !== null ? kingReturn - spyReturn : null;
+  const minValue = Math.min(0, ...monthlyPerformance.flatMap(p => [p.king, p.spy]));
+  const maxValue = Math.max(0, ...monthlyPerformance.flatMap(p => [p.king, p.spy]));
+  const chartMin = Math.floor((minValue - 2) / 5) * 5;
+  const chartMax = Math.ceil((maxValue + 2) / 5) * 5;
+  const chartX = (index: number) => 48 + (index * 704) / Math.max(1, monthlyPerformance.length - 1);
+  const chartY = (value: number) => 18 + ((chartMax - value) / Math.max(1, chartMax - chartMin)) * 214;
+  const linePath = (key: "king" | "spy") => monthlyPerformance.map((point, index) => `${index === 0 ? "M" : "L"} ${chartX(index)} ${chartY(point[key])}`).join(" ");
 
   return (
     <main>
       <header className="topbar">
-        <a className="brand" href="#" aria-label="KING LONG home">
-          <span className="brand-mark">K</span>
-          <span>KING <i>LONG</i></span>
-        </a>
+        <a className="brand" href="#" aria-label="KING LONG home"><span className="brand-mark">K</span><span>KING <i>LONG</i></span></a>
         <nav className={menuOpen ? "nav nav-open" : "nav"}>
-          {nav.map(([label, href]) => (
-            <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}</a>
-          ))}
+          {nav.map(([label, href]) => <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
           <a className="nav-contact" href="#contact" onClick={() => setMenuOpen(false)}>Contact <ArrowUpRight size={14} /></a>
         </nav>
-        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">
-          {menuOpen ? <X /> : <Menu />}
-        </button>
+        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X /> : <Menu />}</button>
       </header>
 
       <section className="hero">
@@ -67,17 +82,14 @@ export default function Home() {
             <p className="hero-copy">Independent thinking. Disciplined ownership. A patient approach to building lasting value.</p>
             <a href="#portfolio" className="text-link">Explore portfolio <ArrowUpRight size={15} /></a>
           </div>
-          <div className="hero-note">PORTFOLIO INFORMATION · UPDATED 1 DECEMBER 2026 <span>SCROLL TO EXPLORE ↓</span></div>
+          <div className="hero-note">PORTFOLIO INFORMATION · {market ? `UPDATED ${formatDate(market.asOf).toUpperCase()}` : "MARKET DATA LOADING"} <span>SCROLL TO EXPLORE ↓</span></div>
         </div>
       </section>
 
-
       <section className="portfolio section" id="portfolio">
         <div className="section-heading">
-          <div>
-            <div className="section-title-line"><div className="section-kicker">01 / PORTFOLIO</div><h2>Portfolio overview</h2></div>
-          </div>
-          <span className="muted-note">As of {portfolioAsOf}</span>
+          <div><div className="section-title-line"><div className="section-kicker">01 / PORTFOLIO</div><h2>Portfolio overview</h2></div></div>
+          <span className="muted-note">Market close · {market ? formatDate(market.asOf) : "Loading…"}</span>
         </div>
         <div className="portfolio-visual">
           <div className="allocation-panel">
@@ -99,52 +111,50 @@ export default function Home() {
             </div>
           </div>
           <div className="returns-panel">
-            <div className="combined-performance"><small>INDICATIVE PORTFOLIO RETURN</small><strong>+15.92%</strong><span>Current holdings vs. displayed average cost</span></div>
-            <div className="visual-label">UNREALIZED RETURN BY HOLDING</div>
-            <div className="returns-caption">Return versus average cost · %</div>
-            {holdings.map((item) => (
-              <div className="holding-return" key={item.ticker}>
-                <div className="holding-return-top"><b>{item.ticker}</b><strong className={item.value < 0 ? "negative" : "positive"}>{item.value > 0 ? "+" : ""}{item.value.toFixed(2)}%</strong></div>
-                <div className="return-track"><span className={item.value < 0 ? "return-negative" : "return-positive"} style={{ width: (Math.abs(item.value) / 50 * 100) + "%" }} /></div>
-              </div>
-            ))}
+            <div className="combined-performance"><small>COMPOUNDED PORTFOLIO RETURN · DAILY CLOSE</small><strong className={kingReturn === null ? "" : kingReturn >= 0 ? "positive" : "negative"}>{kingReturn === null ? "—" : pct(kingReturn)}</strong><span>{market ? `Since ${formatDate(market.baseDate)} · Updated ${formatDate(market.asOf)}` : marketError || "Waiting for daily market data"}</span></div>
+            <div className="visual-label">LATEST DAILY CLOSE · USD</div>
+            <div className="returns-caption">Price change versus previous trading close</div>
+            {holdings.map(item => {
+              const quote = market?.symbols?.[item.symbol ?? item.ticker];
+              const change = quote ? (quote.close / quote.previousClose - 1) * 100 : null;
+              return <div className="holding-return" key={item.ticker}>
+                <div className="holding-return-top"><b>{item.ticker}</b><strong className={change === null ? "" : change < 0 ? "negative" : "positive"}>{change === null ? "—" : pct(change)}</strong></div>
+                <div className="return-track"><span className={change !== null && change < 0 ? "return-negative" : "return-positive"} style={{ width: (change === null ? 0 : Math.min(100, Math.abs(change) * 12)) + "%" }} /></div>
+              </div>;
+            })}
           </div>
         </div>
-        <p className="disclaimer">Portfolio weights are calculated from the latest available Webull position quantities and quoted prices retrieved for this update, then normalized across the six disclosed holdings. Share quantities, cost basis, account identifiers, cash balances, and personal account details are not displayed. Figures may change with market prices and account activity.</p>
+        <p className="disclaimer">Daily closing prices are sourced from Yahoo Finance. Portfolio return is a daily compounded weighted-index proxy using the displayed portfolio weights; it is not actual account performance and does not represent a fixed-share portfolio. Prices and returns are shown only when all six holdings have a common trading date.</p>
       </section>
 
       <section className="performance section" id="performance">
         <div className="section-heading">
           <div className="section-title-line"><div className="section-kicker">02 / PERFORMANCE</div><h2>Performance vs. benchmark</h2></div>
-          <span className="muted-note">31 Dec 2025 – 30 Nov 2026 · monthly closes</span>
+          <span className="muted-note">{market ? `${formatDate(market.baseDate)} – ${formatDate(market.asOf)} · daily closes` : "Daily closes"}</span>
         </div>
-        <div className="performance-intro"><p>Year-to-date comparison against the S&amp;P 500, represented by SPY.</p><span className="webull-tag">SOURCE · WEBULL HISTORICAL DAILY CLOSE</span></div>
+        <div className="performance-intro"><p>Daily compounded weighted portfolio return compared with the S&amp;P 500, represented by SPY.</p><span className="webull-tag">SOURCE · YAHOO FINANCE DAILY CLOSE</span></div>
         <div className="performance-grid">
-          <div className="performance-card"><small>ACTUAL ACCOUNT RETURN</small><strong className="return-unavailable">N/A</strong><span>Complete account transaction history is not available for this period.</span></div>
-          <div className="performance-card"><small>HYPOTHETICAL CURRENT-HOLDINGS RETURN</small><strong className="negative">−3.82%</strong><span>Assumes today’s share quantities were held from 2 January 2026.</span></div>
-          <div className="performance-card"><small>S&amp;P 500 · SPY PROXY</small><strong className="positive">+8.32%</strong><span>SPY price change over the same period.</span></div>
+          <div className="performance-card"><small>KING LONG · COMPOUNDED RETURN</small><strong className={kingReturn === null ? "return-unavailable" : kingReturn >= 0 ? "positive" : "negative"}>{kingReturn === null ? "N/A" : pct(kingReturn)}</strong><span>{market ? `Through ${formatDate(market.asOf)}` : marketError || "Daily data unavailable"}</span></div>
+          <div className="performance-card"><small>S&amp;P 500 · SPY PRICE RETURN</small><strong className={spyReturn === null ? "return-unavailable" : spyReturn >= 0 ? "positive" : "negative"}>{spyReturn === null ? "N/A" : pct(spyReturn)}</strong><span>{market ? `Through ${formatDate(market.asOf)}` : "Waiting for data"}</span></div>
+          <div className="performance-card"><small>RELATIVE PERFORMANCE</small><strong className={spread === null ? "return-unavailable" : spread >= 0 ? "positive" : "negative"}>{spread === null ? "N/A" : pct(spread)}</strong><span>Difference in cumulative price return</span></div>
         </div>
         <div className="performance-chart">
-          <div className="performance-chart-heading"><b>Monthly cumulative performance</b><span>Price return · USD · Base: 31 Dec 2025 = 0%</span></div>
-          <div className="line-chart-wrap">
-            <svg className="line-chart" viewBox="0 0 800 280" role="img" aria-label="Monthly cumulative performance comparing KING hypothetical holdings with SPY">
-              {[-15,-10,-5,0,5,10,15].map((tick) => <g key={tick}><line x1="48" x2="752" y1={chartY(tick)} y2={chartY(tick)} className="chart-gridline" /><text x="37" y={chartY(tick)+4} textAnchor="end" className="chart-axis-label">{tick}%</text></g>)}
+          <div className="performance-chart-heading"><b>Monthly cumulative performance</b><span>Price return · USD · Base: {market ? formatDate(market.baseDate) : "—"} = 0%</span></div>
+          {monthlyPerformance.length > 1 ? <div className="line-chart-wrap">
+            <svg className="line-chart" viewBox="0 0 800 280" role="img" aria-label="Monthly cumulative performance comparing KING LONG with SPY">
+              {Array.from({ length: 5 }, (_, i) => chartMin + ((chartMax - chartMin) * i) / 4).map(tick => <g key={tick}><line x1="48" x2="752" y1={chartY(tick)} y2={chartY(tick)} className="chart-gridline" /><text x="37" y={chartY(tick)+4} textAnchor="end" className="chart-axis-label">{tick.toFixed(0)}%</text></g>)}
               <path d={linePath("spy")} className="chart-line chart-line-spy" />
               <path d={linePath("king")} className="chart-line chart-line-king" />
-              {monthlyPerformance.map((point,index) => <g key={point.month}><circle cx={chartX(index)} cy={chartY(point.spy)} r="3.5" className="chart-dot chart-dot-spy" /><circle cx={chartX(index)} cy={chartY(point.king)} r="3.5" className="chart-dot chart-dot-king" /><text x={chartX(index)} y="258" textAnchor="middle" className="chart-axis-label">{point.month}</text></g>)}
+              {monthlyPerformance.map((point,index) => <g key={point.date}><circle cx={chartX(index)} cy={chartY(point.spy)} r="3.5" className="chart-dot chart-dot-spy" /><circle cx={chartX(index)} cy={chartY(point.king)} r="3.5" className="chart-dot chart-dot-king" /><text x={chartX(index)} y="258" textAnchor="middle" className="chart-axis-label">{new Date(point.date + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", year: "2-digit", timeZone: "UTC" })}</text></g>)}
             </svg>
-          </div>
-          <div className="line-chart-legend"><span><i className="legend-line legend-line-king" /> KING* <b className="negative">−3.82%</b></span><span><i className="legend-line legend-line-spy" /> SPY <b className="positive">+8.32%</b></span></div>
-          <div className="performance-spread">Underperformed benchmark by <strong>12.14 percentage points</strong></div>
+          </div> : <p className="disclaimer">{marketError || "Daily performance history will appear after the first successful market-data update."}</p>}
+          <div className="line-chart-legend"><span><i className="legend-line legend-line-king" /> KING LONG <b className={kingReturn !== null && kingReturn < 0 ? "negative" : "positive"}>{kingReturn === null ? "N/A" : pct(kingReturn)}</b></span><span><i className="legend-line legend-line-spy" /> SPY <b className={spyReturn !== null && spyReturn < 0 ? "negative" : "positive"}>{spyReturn === null ? "N/A" : pct(spyReturn)}</b></span></div>
+          {spread !== null && <div className="performance-spread">{spread >= 0 ? "Outperformed" : "Underperformed"} benchmark by <strong>{Math.abs(spread).toFixed(2)} percentage points</strong></div>}
         </div>
-        <p className="disclaimer">*Hypothetical fixed-quantity basket using current Webull holdings: CB, PDD, SIRI, BRK.B, LEN and TME. This is not the account’s actual return and does not reflect historical purchases, sales, deposits, withdrawals, dividends, fees or FX effects. SPY is used as a price-return proxy for the S&amp;P 500; distributions are excluded. Monthly closing prices: 31 December 2025 to 30 November 2026. The fixed-quantity basket is revalued at each month-end using current disclosed share quantities.</p>
+        <p className="disclaimer">{market?.methodology ?? "The performance series is calculated from daily closing prices, with portfolio weights fixed at the published allocation. It compounds the weighted daily returns and compares the result with SPY price return; dividends, fees, taxes, FX, deposits, withdrawals and changes in actual share quantities are excluded."}</p>
       </section>
       <footer id="contact">
-        <div className="footer-top">
-          <div className="brand footer-brand"><span className="brand-mark">K</span><span>KING <i>LONG</i></span></div>
-          <div className="footer-message">Capital allocated<br />with conviction.</div>
-          <a className="footer-contact" href="https://x.com/b_phirawat" target="_blank" rel="noreferrer">X / @b_phirawat <ArrowUpRight size={15} /></a>
-        </div>
+        <div className="footer-top"><div className="brand footer-brand"><span className="brand-mark">K</span><span>KING <i>LONG</i></span></div><div className="footer-message">Capital allocated<br />with conviction.</div><a className="footer-contact" href="https://x.com/b_phirawat" target="_blank" rel="noreferrer">X / @b_phirawat <ArrowUpRight size={15} /></a></div>
         <div className="footer-bottom"><span>© {new Date().getFullYear()} KING LONG</span><span>LONG-TERM CAPITAL · DISCIPLINED OWNERSHIP</span><span>THAILAND</span></div>
         <p className="footer-disclaimer">This website is for informational purposes only and does not constitute investment advice, an offer, or a solicitation to buy or sell securities.</p>
       </footer>
