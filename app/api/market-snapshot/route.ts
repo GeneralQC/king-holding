@@ -89,5 +89,28 @@ export async function POST(request: NextRequest) {
     body: JSON.stringify({ message: `Update verified market close ${body.marketDate}`, content, branch: BRANCH, ...(sha ? { sha } : {}) }),
   });
   if (!saved.ok) return NextResponse.json({ error: "Could not save market snapshot" }, { status: 502 });
-  return NextResponse.json({ ok: true, marketDate: snapshot.marketDate, holdings: snapshot.holdings.length });
+
+  const historyPath = "public/data/market-history.json";
+  const historyUrl = `https://api.github.com/repos/${REPO}/contents/${historyPath}`;
+  const historyResponse = await fetch(historyUrl, { headers, cache: "no-store" });
+  let history: typeof snapshot[] = [];
+  let historySha: string | undefined;
+  if (historyResponse.ok) {
+    const historyFile = await historyResponse.json();
+    historySha = historyFile.sha;
+    try { history = JSON.parse(Buffer.from(historyFile.content, "base64").toString("utf8")); } catch { history = []; }
+  } else if (historyResponse.status !== 404) {
+    return NextResponse.json({ error: "Current snapshot saved, but history could not be read" }, { status: 502 });
+  }
+  history = history.filter((item) => item.marketDate !== snapshot.marketDate);
+  history.push(snapshot);
+  history.sort((a, b) => a.marketDate.localeCompare(b.marketDate));
+  const historyContent = Buffer.from(JSON.stringify(history, null, 2) + "\\n").toString("base64");
+  const historySaved = await fetch(historyUrl, {
+    method: "PUT",
+    headers: { ...headers, "Content-Type": "application/json" },
+    body: JSON.stringify({ message: `Append verified market history ${body.marketDate}`, content: historyContent, branch: BRANCH, ...(historySha ? { sha: historySha } : {}) }),
+  });
+  if (!historySaved.ok) return NextResponse.json({ error: "Current snapshot saved, but history update failed" }, { status: 502 });
+  return NextResponse.json({ ok: true, marketDate: snapshot.marketDate, holdings: snapshot.holdings.length, historyRows: history.length });
 }
