@@ -61,7 +61,6 @@ export async function POST(request: NextRequest) {
   const costBasis = rows.reduce((sum, row) => sum + row.averageCost * row.quantity, 0);
   const publicHoldings = rows.map((row) => ({
     ticker: row.ticker,
-    close: Number(row.close.toFixed(4)),
     dailyChangePct: Number(((row.close / row.previousClose - 1) * 100).toFixed(4)),
     unrealizedReturnPct: Number(((row.close / row.averageCost - 1) * 100).toFixed(4)),
     weightPct: Number(((row.close * row.quantity / marketValue) * 100).toFixed(4)),
