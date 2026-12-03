@@ -119,14 +119,14 @@ export default function Home() {
           </div>
           <div className="returns-panel">
             <div className="combined-performance"><small>INDICATIVE PORTFOLIO RETURN</small><strong>{marketSnapshot ? `${marketSnapshot.portfolioReturnPct > 0 ? "+" : ""}${marketSnapshot.portfolioReturnPct.toFixed(2)}%` : "—"}</strong><span>{marketSnapshot ? `Calculated from confirmed closing prices · ${marketSnapshot.marketDate}` : "Awaiting a validated Webull positions export and closing prices"}</span></div>
-            <div className="visual-label">DAILY RETURN BY HOLDING</div>
-            <div className="returns-caption">Latest confirmed close · Daily price change · USD</div>
+            <div className="visual-label">UNREALIZED RETURN BY HOLDING</div>
+            <div className="returns-caption">Return versus average cost · Recalculated from latest confirmed close</div>
             {holdings.map((item) => {
               const daily = snapshotFor(item.ticker);
               return (
                 <div className="holding-return" key={item.ticker}>
-                  <div className="holding-return-top"><b>{item.ticker} <span className="muted-note">{daily ? "Confirmed close" : "Close unavailable"}</span></b><strong className={daily ? (daily.dailyChangePct < 0 ? "negative" : "positive") : "return-unavailable"}>{daily ? `${daily.dailyChangePct > 0 ? "+" : ""}${daily.dailyChangePct.toFixed(2)}%` : "N/A"}</strong></div>
-                  <div className="return-track"><span className={daily && daily.dailyChangePct < 0 ? "return-negative" : "return-positive"} style={{ width: daily ? (Math.min(Math.abs(daily.dailyChangePct), 10) / 10 * 100) + "%" : "0%" }} /></div>
+                  <div className="holding-return-top"><b>{item.ticker} <span className="muted-note">{daily ? `Daily ${daily.dailyChangePct > 0 ? "+" : ""}${daily.dailyChangePct.toFixed(2)}% · Close confirmed` : "Closing data unavailable"}</span></b><strong className={daily ? (daily.unrealizedReturnPct < 0 ? "negative" : "positive") : "return-unavailable"}>{daily ? `${daily.unrealizedReturnPct > 0 ? "+" : ""}${daily.unrealizedReturnPct.toFixed(2)}%` : "N/A"}</strong></div>
+                  <div className="return-track"><span className={daily && daily.unrealizedReturnPct < 0 ? "return-negative" : "return-positive"} style={{ width: daily ? (Math.min(Math.abs(daily.unrealizedReturnPct), 50) / 50 * 100) + "%" : "0%" }} /></div>
                 </div>
               );
             })}
