@@ -1,6 +1,8 @@
 name: Update KING LONG market data
 
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: "30 23 * * 1-5"
   workflow_dispatch:
