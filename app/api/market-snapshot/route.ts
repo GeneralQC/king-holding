@@ -92,7 +92,7 @@ export async function POST(request: NextRequest) {
   const historyPath = "public/data/market-history.json";
   const historyUrl = `https://api.github.com/repos/${REPO}/contents/${historyPath}`;
   const historyResponse = await fetch(historyUrl, { headers, cache: "no-store" });
-  let history: typeof snapshot[] = [];
+  let history: Array<typeof snapshot> = [];
   let historySha: string | undefined;
   if (historyResponse.ok) {
     const historyFile = await historyResponse.json();
