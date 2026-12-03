@@ -5,7 +5,7 @@ import { ArrowUpRight, Menu, X, ChevronDown } from "lucide-react";
 
 const nav = [["Portfolio", "#portfolio"], ["Performance", "#performance"]];
 
-type MarketSnapshot = { marketDate: string; updatedAt: string; source: string; portfolioReturnPct: number; holdings: { ticker: string; close: number; dailyChangePct: number; unrealizedReturnPct: number; weightPct: number }[] };
+type MarketSnapshot = { marketDate: string; updatedAt: string; source: string; portfolioReturnPct: number; holdings: { ticker: string; dailyChangePct: number; unrealizedReturnPct: number; weightPct: number }[] };
 const holdings = [
   { ticker: "CB", name: "Chubb Limited", sector: "Insurance", weight: 29.21, value: 24.29, domain: "chubb.com" },
   { ticker: "PDD", name: "PDD Holdings", sector: "E-commerce", weight: 16.76, value: 4.92, domain: "pddholdings.com" },
@@ -46,6 +46,15 @@ export default function Home() {
   }, []);
 
   const snapshotFor = (ticker: string) => marketSnapshot?.holdings.find((item) => item.ticker === ticker);
+  const allocationGradient = marketSnapshot ? (() => {
+    const colors = ["#9bbbd4", "#7599b5", "#587b98", "#42627e", "#b5c7d5", "#344b60"];
+    let cumulative = 0;
+    return `conic-gradient(${marketSnapshot.holdings.map((item, index) => {
+      const start = cumulative;
+      cumulative += item.weightPct;
+      return `${colors[index]} ${start}% ${cumulative}%`;
+    }).join(", ")})`;
+  })() : "conic-gradient(#9bbbd4 0% 29.21%, #7599b5 29.21% 45.97%, #587b98 45.97% 62.14%, #42627e 62.14% 75.65%, #b5c7d5 75.65% 88.35%, #344b60 88.35% 100%)";
 
   return (
     <main>
@@ -93,7 +102,7 @@ export default function Home() {
           <div className="allocation-panel">
             <div className="visual-label">PORTFOLIO ALLOCATION</div>
             <div className="allocation-content">
-              <div className="donut-chart" role="img" aria-label="Portfolio allocation by holding" style={{ background: "conic-gradient(#9bbbd4 0% 29.21%, #7599b5 29.21% 45.97%, #587b98 45.97% 62.14%, #42627e 62.14% 75.65%, #b5c7d5 75.65% 88.35%, #344b60 88.35% 100%)" }}>
+              <div className="donut-chart" role="img" aria-label="Portfolio allocation by holding" style={{ background: allocationGradient }}>
                 <div className="donut-center"><small>HOLDINGS</small><strong>06</strong><span>COMPANIES</span></div>
               </div>
               <div className="allocation-legend">
@@ -116,7 +125,7 @@ export default function Home() {
               const daily = snapshotFor(item.ticker);
               return (
                 <div className="holding-return" key={item.ticker}>
-                  <div className="holding-return-top"><b>{item.ticker} <span className="muted-note">{daily ? `${daily.close.toFixed(2)}` : "Close unavailable"}</span></b><strong className={daily ? (daily.dailyChangePct < 0 ? "negative" : "positive") : "return-unavailable"}>{daily ? `${daily.dailyChangePct > 0 ? "+" : ""}${daily.dailyChangePct.toFixed(2)}%` : "N/A"}</strong></div>
+                  <div className="holding-return-top"><b>{item.ticker} <span className="muted-note">{daily ? "Confirmed close" : "Close unavailable"}</span></b><strong className={daily ? (daily.dailyChangePct < 0 ? "negative" : "positive") : "return-unavailable"}>{daily ? `${daily.dailyChangePct > 0 ? "+" : ""}${daily.dailyChangePct.toFixed(2)}%` : "N/A"}</strong></div>
                   <div className="return-track"><span className={daily && daily.dailyChangePct < 0 ? "return-negative" : "return-positive"} style={{ width: daily ? (Math.min(Math.abs(daily.dailyChangePct), 10) / 10 * 100) + "%" : "0%" }} /></div>
                 </div>
               );
