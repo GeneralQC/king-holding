@@ -15,6 +15,25 @@ const holdings = [
   { ticker: "LEN", name: "Lennar Corporation", sector: "Homebuilding", weight: 11.66, value: -3.26, domain: "lennar.com" }
 ];
 
+
+const monthlyPerformance = [
+  { month: "Dec ’25", king: 0.00, spy: 0.00 },
+  { month: "Jan", king: -2.98, spy: 1.47 },
+  { month: "Feb", king: -0.81, spy: 0.60 },
+  { month: "Mar", king: -12.69, spy: -4.37 },
+  { month: "Apr", king: -11.09, spy: 5.68 },
+  { month: "May", king: -13.99, spy: 11.24 },
+  { month: "Jun", king: -13.55, spy: 10.09 },
+  { month: "Jul", king: -9.86, spy: 10.13 },
+  { month: "Aug", king: -13.50, spy: 13.08 },
+  { month: "Sep", king: -17.31, spy: 12.71 },
+  { month: "Oct", king: -10.52, spy: 11.69 },
+  { month: "Nov", king: -3.82, spy: 8.32 },
+];
+const chartX = (index: number) => 48 + (index * 704) / (monthlyPerformance.length - 1);
+const chartY = (value: number) => 18 + ((15 - value) / 35) * 214;
+const linePath = (key: "king" | "spy") => monthlyPerformance.map((point, index) => `${index === 0 ? "M" : "L"} ${chartX(index)} ${chartY(point[key])}`).join(" ");
+
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -97,7 +116,7 @@ export default function Home() {
       <section className="performance section" id="performance">
         <div className="section-heading">
           <div className="section-title-line"><div className="section-kicker">02 / PERFORMANCE</div><h2>Performance vs. benchmark</h2></div>
-          <span className="muted-note">2 Jan – 30 Nov 2026 · USD price return</span>
+          <span className="muted-note">31 Dec 2025 – 30 Nov 2026 · monthly closes</span>
         </div>
         <div className="performance-intro"><p>Year-to-date comparison against the S&amp;P 500, represented by SPY.</p><span className="webull-tag">SOURCE · WEBULL HISTORICAL DAILY CLOSE</span></div>
         <div className="performance-grid">
@@ -106,12 +125,19 @@ export default function Home() {
           <div className="performance-card"><small>S&amp;P 500 · SPY PROXY</small><strong className="positive">+8.12%</strong><span>SPY price change over the same period.</span></div>
         </div>
         <div className="performance-chart">
-          <div className="performance-chart-heading"><b>YTD price performance</b><span>Percentage change · USD</span></div>
-          <div className="performance-bar-row"><b>KING*</b><div className="performance-bar-track"><span className="performance-bar-loss" style={{ width: "4.68%" }} /></div><strong className="negative">−4.68%</strong></div>
-          <div className="performance-bar-row"><b>SPY</b><div className="performance-bar-track"><span className="performance-bar-gain" style={{ width: "8.12%" }} /></div><strong className="positive">+8.12%</strong></div>
-          <div className="performance-spread">Underperformed benchmark by <strong>12.80 percentage points</strong></div>
+          <div className="performance-chart-heading"><b>Monthly cumulative performance</b><span>Price return · USD · Base: 31 Dec 2025 = 0%</span></div>
+          <div className="line-chart-wrap">
+            <svg className="line-chart" viewBox="0 0 800 280" role="img" aria-label="Monthly cumulative performance comparing KING hypothetical holdings with SPY">
+              {[-15,-10,-5,0,5,10,15].map((tick) => <g key={tick}><line x1="48" x2="752" y1={chartY(tick)} y2={chartY(tick)} className="chart-gridline" /><text x="37" y={chartY(tick)+4} textAnchor="end" className="chart-axis-label">{tick}%</text></g>)}
+              <path d={linePath("spy")} className="chart-line chart-line-spy" />
+              <path d={linePath("king")} className="chart-line chart-line-king" />
+              {monthlyPerformance.map((point,index) => <g key={point.month}><circle cx={chartX(index)} cy={chartY(point.spy)} r="3.5" className="chart-dot chart-dot-spy" /><circle cx={chartX(index)} cy={chartY(point.king)} r="3.5" className="chart-dot chart-dot-king" /><text x={chartX(index)} y="258" textAnchor="middle" className="chart-axis-label">{point.month}</text></g>)}
+            </svg>
+          </div>
+          <div className="line-chart-legend"><span><i className="legend-line legend-line-king" /> KING* <b className="negative">−3.82%</b></span><span><i className="legend-line legend-line-spy" /> SPY <b className="positive">+8.32%</b></span></div>
+          <div className="performance-spread">Underperformed benchmark by <strong>12.14 percentage points</strong></div>
         </div>
-        <p className="disclaimer">*Hypothetical fixed-quantity basket using current Webull holdings: CB, PDD, SIRI, BRK.B, LEN and TME. This is not the account’s actual return and does not reflect historical purchases, sales, deposits, withdrawals, dividends, fees or FX effects. SPY is used as a price-return proxy for the S&amp;P 500; distributions are excluded. Historical prices: 2 January 2026 to 30 November 2026.</p>
+        <p className="disclaimer">*Hypothetical fixed-quantity basket using current Webull holdings: CB, PDD, SIRI, BRK.B, LEN and TME. This is not the account’s actual return and does not reflect historical purchases, sales, deposits, withdrawals, dividends, fees or FX effects. SPY is used as a price-return proxy for the S&amp;P 500; distributions are excluded. Monthly closing prices: 31 December 2025 to 30 November 2026. The fixed-quantity basket is revalued at each month-end using current disclosed share quantities.</p>
       </section>
       <footer id="contact">
         <div className="footer-top">
