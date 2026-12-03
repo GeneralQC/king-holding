@@ -34,3 +34,44 @@ Open http://localhost:3000.
 
 ## Project notes
 The repository name and npm package name may remain `king-holding`; these are technical identifiers and do not determine the public website branding.
+
+
+## Verified daily closing-price updates
+
+The public portfolio page now reads a validated market snapshot instead of hardcoded daily return figures. It displays percentage returns only; raw share quantities, average costs, account details and closing prices are not published.
+
+### Required Vercel environment variables
+
+Set these in **Vercel → Project → Settings → Environment Variables**, then redeploy:
+
+- `PORTFOLIO_UPDATE_TOKEN`: a long random secret used to authorize an update.
+- `GITHUB_TOKEN`: a GitHub token with Contents read/write access to this repository.
+- `GITHUB_REPOSITORY`: optional; defaults to `GeneralQC/king-holding`.
+- `GITHUB_BRANCH`: optional; defaults to `main`.
+
+Keep both secrets private. Never put them in browser code or commit them to GitHub.
+
+### Submit a completed Webull export
+
+After the U.S. market has closed and the Webull export contains the confirmed close and previous close for all six holdings, send a normalized JSON payload to `POST /api/market-snapshot` with header `Authorization: Bearer <PORTFOLIO_UPDATE_TOKEN>`.
+
+Required JSON fields:
+
+```json
+{
+  "marketDate": "YYYY-MM-DD",
+  "source": "Webull export",
+  "holdings": [
+    { "ticker": "CB", "close": 0, "previousClose": 0, "quantity": 0, "averageCost": 0 },
+    { "ticker": "PDD", "close": 0, "previousClose": 0, "quantity": 0, "averageCost": 0 },
+    { "ticker": "BRK.B", "close": 0, "previousClose": 0, "quantity": 0, "averageCost": 0 },
+    { "ticker": "TME", "close": 0, "previousClose": 0, "quantity": 0, "averageCost": 0 },
+    { "ticker": "SIRI", "close": 0, "previousClose": 0, "quantity": 0, "averageCost": 0 },
+    { "ticker": "LEN", "close": 0, "previousClose": 0, "quantity": 0, "averageCost": 0 }
+  ]
+}
+```
+
+Replace the zero values with the actual Webull export values. The endpoint rejects incomplete or invalid six-stock submissions, calculates daily and unrealized returns and portfolio weights server-side, and writes a percentage-only public snapshot. Each successful market date is also appended to `public/data/market-history.json`; a repeated date replaces that date rather than creating a duplicate. Read the public history at `GET /api/market-history`.
+
+**Important:** this is a secure import-and-publish workflow, not an automatic Webull account connection. A daily snapshot is updated only after a complete verified export is submitted. Do not submit intraday quotes as closing prices.
