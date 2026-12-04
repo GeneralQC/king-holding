@@ -389,3 +389,31 @@ footer{padding:42px max(6%,calc((100vw - 1120px)/2)) 22px}
  .section-title-line h2{font-size:30px}
  .footer-top{grid-template-columns:1fr 1fr}
 }
+
+/* Final light, restrained Berkshire-inspired palette */
+:root{--ink:#111;--navy:#111;--blue:#0000a0;--muted:#555;--line:#d5d5d5;--green:#176b3a;--red:#a32626}
+html,body{background:#fff;color:#111}
+.topbar{background:#fff;border-bottom:1px solid #d5d5d5}
+.brand,.nav{color:#111}.nav a{color:#0000a0}
+.masthead{border-bottom-color:#d5d5d5}.masthead h1,.masthead p{color:#111}.masthead p{color:#444}
+.section,.portfolio,.performance,.research{background:#fff;color:#111;border-color:#d5d5d5}
+.section-heading h2,.section-title-line h2,.performance-heading .section-title-line h2{color:#111}
+.section-kicker,.performance .section-kicker{color:#555}
+.muted-note,.disclaimer,.performance .disclaimer{color:#555}
+.visual-label,.combined-performance small,.combined-performance span,.returns-caption{color:#555}
+.donut-chart:before{background:#fff}.donut-center small,.donut-center span{color:#555}
+.donut-center strong,.legend-company b,.legend-item>strong,.holding-return-top b{color:#111}
+.legend-company small{color:#555}.returns-panel{border-left-color:#ddd}
+.combined-performance{border-bottom-color:#ddd}.return-track,.bar-track,.performance-bar-track{background:#eee}
+.performance-card,.performance-chart,.chart-card{background:#fff;border:1px solid #ddd;color:#111}
+.performance-card small,.performance-card span,.performance-intro,.performance-chart-heading span,.performance-chart-heading b{color:#333}
+.performance-summary{border-color:#ddd}.performance-summary small,.performance-summary span{color:#555}.performance-summary strong{color:#111}
+.chart-gridline{stroke:#ddd}.chart-axis-label{fill:#555}.chart-dot{stroke:#fff}
+.line-chart-legend>span{color:#333}.performance-spread{color:#444;border-color:#ddd}.performance-spread strong{color:#111}
+.research-intro,.research-empty p{color:#222}.research-empty{border-color:#ddd}.research-empty span{color:#555}
+footer{background:#fff;color:#111;border-top:1px solid #ddd}
+.footer-brand,.footer-message{color:#111}.footer-brand i{color:#111}
+.footer-brand .brand-mark{border-color:#aaa;color:#111}
+.footer-contact{color:#0000a0;border-color:#0000a0}
+.footer-bottom{border-color:#ddd;color:#555}.footer-disclaimer{color:#555}
+@media(max-width:760px){.topbar{background:#fff}.nav{background:#fff;color:#111}.returns-panel{border-top-color:#ddd}.performance-card{border-color:#ddd}}
