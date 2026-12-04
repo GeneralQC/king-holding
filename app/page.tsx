@@ -139,7 +139,12 @@ export default function Home() {
         </div>
         <p className="disclaimer">{market?.methodology ?? "The performance series is calculated from daily closing prices, with portfolio weights fixed at the published allocation. It compounds the weighted daily returns and compares the result with SPY price return; dividends, fees, taxes, FX, deposits, withdrawals and changes in actual share quantities are excluded."}</p>
       </section>
-      <section className="research section" id="research">\n        <div className="section-heading"><div className="section-title-line"><div className="section-kicker">03 / RESEARCH</div><h2>Investment Research</h2></div></div>\n        <p className="research-intro">Independent research and company analysis by KING LONG.</p>\n        <div className="research-empty"><p>Research articles will be published here.</p><span>Company analysis · Investment thesis · Valuation</span></div>\n      </section>\n      <footer id="contact">
+      <section className="research section" id="research">
+        <div className="section-heading"><div className="section-title-line"><div className="section-kicker">03 / RESEARCH</div><h2>Investment Research</h2></div></div>
+        <p className="research-intro">Independent research and company analysis by KING LONG.</p>
+        <div className="research-empty"><p>Research articles will be published here.</p><span>Company analysis · Investment thesis · Valuation</span></div>
+      </section>
+      <footer id="contact">
         <div className="footer-top"><div className="brand footer-brand"><span className="brand-mark">K</span><span>KING <i>LONG</i></span></div><div className="footer-message">KING LONG<br />Investment Portfolio · Thailand</div><a className="footer-contact" href="https://x.com/b_phirawat" target="_blank" rel="noreferrer">X / @b_phirawat <ArrowUpRight size={15} /></a></div>
         <div className="footer-bottom"><span>© {new Date().getFullYear()} KING LONG</span><span>INDEPENDENT INVESTMENT RESEARCH</span><span>THAILAND</span></div>
         <p className="footer-disclaimer">This website is for informational purposes only and does not constitute investment advice, an offer, or a solicitation to buy or sell securities.</p>
