@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 type DailyPoint = { date: string; king: number; spy: number };
 type MarketData = {
@@ -13,7 +13,7 @@ type MarketData = {
   performance: DailyPoint[];
 };
 
-const nav = [["Portfolio", "#portfolio"], ["Performance", "#performance"]];
+const nav = [["Portfolio Holdings", "#portfolio"], ["Investment Research", "#research"], ["Contact", "#contact"]];
 const holdings = [
   { ticker: "CB", name: "Chubb Limited", weight: 29.21, domain: "chubb.com" },
   { ticker: "PDD", name: "PDD Holdings", weight: 16.76, domain: "pddholdings.com" },
@@ -26,7 +26,6 @@ const formatDate = (date: string) => new Date(date + "T12:00:00Z").toLocaleDateS
 const pct = (value: number) => `${value > 0 ? "+" : ""}${value.toFixed(2)}%`;
 
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [market, setMarket] = useState<MarketData | null>(null);
   const [marketError, setMarketError] = useState("");
   useEffect(() => {
@@ -62,33 +61,20 @@ export default function Home() {
   return (
     <main>
       <header className="topbar">
-        <a className="brand" href="#" aria-label="KING LONG home"><span className="brand-mark">K</span><span>KING <i>LONG</i></span></a>
-        <nav className={menuOpen ? "nav nav-open" : "nav"}>
-          {nav.map(([label, href]) => <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
-          <a className="nav-contact" href="#contact" onClick={() => setMenuOpen(false)}>Contact <ArrowUpRight size={14} /></a>
+        <a className="brand" href="#" aria-label="KING LONG home"><span>KING LONG</span></a>
+        <nav className="nav">
+          {nav.map(([label, href]) => <a key={label} href={href}>{label}</a>)}
         </nav>
-        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X /> : <Menu />}</button>
       </header>
 
-      <section className="hero">
-        <div className="hero-visual" aria-label="Modern glass office building">
-          <video autoPlay muted loop playsInline preload="metadata" poster="https://images.pexels.com/videos/8783209/pexels-photo-8783209.jpeg?auto=compress&amp;dpr=1&amp;h=750&amp;w=1260">
-            <source src="https://videos.pexels.com/video-files/8783209/8783209-hd_1920_1080_30fps.mp4" type="video/mp4" />
-          </video>
-          <div className="hero-overlay" />
-          <div className="hero-copy-column">
-            <div className="eyebrow">KING LONG <span className="eyebrow-divider">/</span> INVESTMENT PORTFOLIO</div>
-            <h1>LONG-TERM<br /><em>CONVICTION.</em></h1>
-            <p className="hero-copy">Independent thinking. Disciplined ownership. A patient approach to building lasting value.</p>
-            <a href="#portfolio" className="text-link">Explore portfolio <ArrowUpRight size={15} /></a>
-          </div>
-          <div className="hero-note">PORTFOLIO INFORMATION · {market ? `UPDATED ${formatDate(market.asOf).toUpperCase()}` : "MARKET DATA LOADING"} <span>SCROLL TO EXPLORE ↓</span></div>
-        </div>
+      <section className="masthead">
+        <h1>KING LONG</h1>
+        <p>Investment Portfolio · Thailand</p>
       </section>
 
       <section className="portfolio section" id="portfolio">
         <div className="section-heading">
-          <div><div className="section-title-line"><div className="section-kicker">01 / PORTFOLIO</div><h2>Portfolio overview</h2></div></div>
+          <div><div className="section-title-line"><div className="section-kicker">01 / PORTFOLIO HOLDINGS</div><h2>Portfolio Holdings</h2></div></div>
           <span className="muted-note">Market close · {market ? formatDate(market.asOf) : "Loading…"}</span>
         </div>
         <div className="portfolio-visual">
@@ -153,9 +139,9 @@ export default function Home() {
         </div>
         <p className="disclaimer">{market?.methodology ?? "The performance series is calculated from daily closing prices, with portfolio weights fixed at the published allocation. It compounds the weighted daily returns and compares the result with SPY price return; dividends, fees, taxes, FX, deposits, withdrawals and changes in actual share quantities are excluded."}</p>
       </section>
-      <footer id="contact">
-        <div className="footer-top"><div className="brand footer-brand"><span className="brand-mark">K</span><span>KING <i>LONG</i></span></div><div className="footer-message">Capital allocated<br />with conviction.</div><a className="footer-contact" href="https://x.com/b_phirawat" target="_blank" rel="noreferrer">X / @b_phirawat <ArrowUpRight size={15} /></a></div>
-        <div className="footer-bottom"><span>© {new Date().getFullYear()} KING LONG</span><span>LONG-TERM CAPITAL · DISCIPLINED OWNERSHIP</span><span>THAILAND</span></div>
+      <section className="research section" id="research">\n        <div className="section-heading"><div className="section-title-line"><div className="section-kicker">03 / RESEARCH</div><h2>Investment Research</h2></div></div>\n        <p className="research-intro">Independent research and company analysis by KING LONG.</p>\n        <div className="research-empty"><p>Research articles will be published here.</p><span>Company analysis · Investment thesis · Valuation</span></div>\n      </section>\n      <footer id="contact">
+        <div className="footer-top"><div className="brand footer-brand"><span className="brand-mark">K</span><span>KING <i>LONG</i></span></div><div className="footer-message">KING LONG<br />Investment Portfolio · Thailand</div><a className="footer-contact" href="https://x.com/b_phirawat" target="_blank" rel="noreferrer">X / @b_phirawat <ArrowUpRight size={15} /></a></div>
+        <div className="footer-bottom"><span>© {new Date().getFullYear()} KING LONG</span><span>INDEPENDENT INVESTMENT RESEARCH</span><span>THAILAND</span></div>
         <p className="footer-disclaimer">This website is for informational purposes only and does not constitute investment advice, an offer, or a solicitation to buy or sell securities.</p>
       </footer>
     </main>
