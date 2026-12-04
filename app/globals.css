@@ -352,3 +352,40 @@ footer{border-top:0}
 .legend-line-king{background:#aeb8c1}
 .legend-line-spy{background:#8eafc8}
 @media(max-width:760px){.performance-chart{padding:20px 12px}.line-chart{min-width:560px}.line-chart-legend{gap:14px}}
+
+/* Simple editorial layout inspired by Berkshire Hathaway */
+.topbar{position:relative;height:auto;min-height:58px;padding:18px max(6%,calc((100vw - 1120px)/2));background:#080b0e;border-bottom:1px solid #303840;backdrop-filter:none}
+.brand{font-family:Georgia,'Times New Roman',serif;font-size:19px;font-weight:700;letter-spacing:.02em;color:#f2f4f6}
+.brand i,.brand-mark{display:none}
+.nav{gap:28px;font-family:Georgia,'Times New Roman',serif;font-size:14px;font-weight:400;letter-spacing:0;text-transform:none}
+.nav a{color:#a9c7df;text-decoration:underline;text-underline-offset:3px}
+.masthead{max-width:1120px;margin:0 auto;padding:62px 6% 45px;border-bottom:1px solid #303840}
+.masthead h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(38px,6vw,58px);font-weight:700;letter-spacing:-.03em;color:#f2f4f6}
+.masthead p{margin:10px 0 0;color:#aab4bd;font-family:Georgia,'Times New Roman',serif;font-size:17px}
+.section{max-width:1240px;margin:0 auto;padding:58px 6%;border:0}
+.section-heading{margin-bottom:30px}
+.section-title-line{gap:18px}
+.section-title-line h2{font-family:Georgia,'Times New Roman',serif;font-size:clamp(27px,3.8vw,38px);font-weight:700;letter-spacing:-.02em}
+.section-kicker{font-family:Georgia,'Times New Roman',serif;font-size:12px;letter-spacing:0;color:#a9c7df}
+.portfolio-visual{gap:42px}
+.performance{max-width:1240px;margin:0 auto;padding:8px 6% 58px;background:#080b0e}
+.performance-heading .section-title-line h2{font-family:Georgia,'Times New Roman',serif;font-size:clamp(27px,3.8vw,38px);font-weight:700;letter-spacing:-.02em}
+.research{border-top:1px solid #303840}
+.research-intro{margin:0 0 24px;color:#aab4bd;font-family:Georgia,'Times New Roman',serif;font-size:16px}
+.research-empty{padding:20px 0;border-top:1px solid #303840;border-bottom:1px solid #303840}
+.research-empty p{margin:0 0 8px;color:#e7edf2;font-family:Georgia,'Times New Roman',serif;font-size:17px}
+.research-empty span{color:#8996a1;font-size:12px}
+footer{padding:42px max(6%,calc((100vw - 1120px)/2)) 22px}
+.footer-top{padding-bottom:28px}
+.footer-message{font-family:Georgia,'Times New Roman',serif;font-size:19px}
+.footer-brand .brand-mark{display:none}
+@media(max-width:760px){
+ .topbar{min-height:0;padding:16px 6%;align-items:flex-start;gap:15px}
+ .nav{display:flex;position:static;padding:0;background:transparent;border:0;flex-direction:column;align-items:flex-end;gap:9px;font-size:12px}
+ .masthead{padding:48px 7% 34px}
+ .section{padding:42px 7%}
+ .performance{padding:0 7% 42px}
+ .section-title-line{gap:8px}
+ .section-title-line h2{font-size:30px}
+ .footer-top{grid-template-columns:1fr 1fr}
+}
