@@ -9,7 +9,7 @@ type MarketData = {
   baseDate: string;
   generatedAt: string;
   methodology: string;
-  symbols: Record<string, { close: number; previousClose: number }>;
+  symbols: Record<string, { close: number; previousClose: number; baseClose: number; ytdReturn: number }>;
   performance: DailyPoint[];
 };
 
@@ -98,14 +98,14 @@ export default function Home() {
           </div>
           <div className="returns-panel">
             <div className="combined-performance"><small>COMPOUNDED PORTFOLIO RETURN · DAILY CLOSE</small><strong className={kingReturn === null ? "" : kingReturn >= 0 ? "positive" : "negative"}>{kingReturn === null ? "—" : pct(kingReturn)}</strong><span>{market ? `Since ${formatDate(market.baseDate)} · Updated ${formatDate(market.asOf)}` : marketError || "Waiting for daily market data"}</span></div>
-            <div className="visual-label">LATEST DAILY CLOSE · USD</div>
-            <div className="returns-caption">Price change versus previous trading close</div>
+            <div className="visual-label">YEAR-TO-DATE PERFORMANCE</div>
+            <div className="returns-caption">Individual stock price return since {market ? formatDate(market.baseDate) : "31 December 2025"}</div>
             {holdings.map(item => {
               const quote = market?.symbols?.[item.symbol ?? item.ticker];
-              const change = quote ? (quote.close / quote.previousClose - 1) * 100 : null;
+              const change = quote ? quote.ytdReturn : null;
               return <div className="holding-return" key={item.ticker}>
                 <div className="holding-return-top"><b>{item.ticker}</b><strong className={change === null ? "" : change < 0 ? "negative" : "positive"}>{change === null ? "—" : pct(change)}</strong></div>
-                <div className="return-track"><span className={change !== null && change < 0 ? "return-negative" : "return-positive"} style={{ width: (change === null ? 0 : Math.min(100, Math.abs(change) * 12)) + "%" }} /></div>
+                <div className="return-track"><span className={change !== null && change < 0 ? "return-negative" : "return-positive"} style={{ width: (change === null ? 0 : Math.min(100, Math.abs(change) * 1.5)) + "%" }} /></div>
               </div>;
             })}
           </div>
