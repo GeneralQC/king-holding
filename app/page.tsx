@@ -13,7 +13,7 @@ type MarketData = {
   performance: DailyPoint[];
 };
 
-const nav = [["Portfolio Holdings", "#portfolio"], ["Investment Research", "#research"], ["Contact", "#contact"]];
+const nav = [["Portfolio Holdings", "#portfolio"], ["Contact", "#contact"]];
 const holdings = [
   { ticker: "CB", name: "Chubb Limited", weight: 29.21, domain: "chubb.com" },
   { ticker: "PDD", name: "PDD Holdings", weight: 16.76, domain: "pddholdings.com" },
@@ -138,11 +138,6 @@ export default function Home() {
           {spread !== null && <div className="performance-spread">{spread >= 0 ? "Outperformed" : "Underperformed"} benchmark by <strong>{Math.abs(spread).toFixed(2)} percentage points</strong></div>}
         </div>
         <p className="disclaimer">{market?.methodology ?? "The performance series is calculated from daily closing prices, with portfolio weights fixed at the published allocation. It compounds the weighted daily returns and compares the result with SPY price return; dividends, fees, taxes, FX, deposits, withdrawals and changes in actual share quantities are excluded."}</p>
-      </section>
-      <section className="research section" id="research">
-        <div className="section-heading"><div className="section-title-line"><div className="section-kicker">03 / RESEARCH</div><h2>Investment Research</h2></div></div>
-        <p className="research-intro">Independent research and company analysis by KING LONG.</p>
-        <div className="research-empty"><p>Research articles will be published here.</p><span>Company analysis · Investment thesis · Valuation</span></div>
       </section>
       <footer id="contact">
         <div className="footer-top"><div className="brand footer-brand"><span className="brand-mark">K</span><span>KING <i>LONG</i></span></div><div className="footer-message">KING LONG<br />Investment Portfolio · Thailand</div><a className="footer-contact" href="https://x.com/b_phirawat" target="_blank" rel="noreferrer">X / @b_phirawat <ArrowUpRight size={15} /></a></div>
