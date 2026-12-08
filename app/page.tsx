@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 
 type DailyPoint = { date: string; king: number; spy: number };
+type ActualPosition = { quantity: number; costPrice: number; lastPrice: number; unrealizedPL: number; returnPct: number };
+type ActualPortfolio = { asOf: string; source: string; currency: string; totalCost: number; totalUnrealizedPL: number; totalReturnPct: number; positions: Record<string, ActualPosition> };
 type MarketData = {
   asOf: string;
   baseDate: string;
@@ -27,9 +29,14 @@ const pct = (value: number) => `${value > 0 ? "+" : ""}${value.toFixed(2)}%`;
 
 export default function Home() {
   const [market, setMarket] = useState<MarketData | null>(null);
+  const [actual, setActual] = useState<ActualPortfolio | null>(null);
   const [marketError, setMarketError] = useState("");
   useEffect(() => {
     let active = true;
+    fetch("/data/portfolio-performance.json", { cache: "no-store" })
+      .then(async response => { if (!response.ok) throw new Error("Webull portfolio snapshot is unavailable."); return response.json(); })
+      .then(data => { if (active) setActual(data); })
+      .catch(() => { if (active) setActual(null); });
     fetch("/data/market-history.json", { cache: "no-store" })
       .then(async response => {
         if (!response.ok) throw new Error("Daily market data is not available yet.");
@@ -97,20 +104,22 @@ export default function Home() {
             </div>
           </div>
           <div className="returns-panel">
-            <div className="combined-performance"><small>COMPOUNDED PORTFOLIO RETURN · DAILY CLOSE</small><strong className={kingReturn === null ? "" : kingReturn >= 0 ? "positive" : "negative"}>{kingReturn === null ? "—" : pct(kingReturn)}</strong><span>{market ? `Since ${formatDate(market.baseDate)} · Updated ${formatDate(market.asOf)}` : marketError || "Waiting for daily market data"}</span></div>
-            <div className="visual-label">YEAR-TO-DATE PERFORMANCE</div>
-            <div className="returns-caption">Individual stock price return since {market ? formatDate(market.baseDate) : "31 December 2025"}</div>
+            <div className="combined-performance"><small>ACTUAL UNREALIZED RETURN · WEBULL</small><strong className={!actual ? "" : actual.totalUnrealizedPL >= 0 ? "positive" : "negative"}>{actual ? `${actual.totalUnrealizedPL >= 0 ? "+" : "−"}${Math.abs(actual.totalUnrealizedPL).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : "—"}</strong><span>{actual ? `${pct(actual.totalReturnPct)} return on invested cost · Snapshot ${formatDate(actual.asOf)}` : "Webull portfolio snapshot unavailable"}</span></div>
+            <div className="visual-label">INDIVIDUAL HOLDING RETURNS</div>
+            <div className="returns-caption">Unrealized profit/loss against each holding’s average cost · USD</div>
             {holdings.map(item => {
-              const quote = market?.symbols?.[item.symbol ?? item.ticker];
-              const change = quote ? quote.ytdReturn : null;
+              const position = actual?.positions?.[item.ticker];
+              const change = position?.returnPct ?? null;
+              const profit = position?.unrealizedPL ?? null;
               return <div className="holding-return" key={item.ticker}>
                 <div className="holding-return-top"><b>{item.ticker}</b><strong className={change === null ? "" : change < 0 ? "negative" : "positive"}>{change === null ? "—" : pct(change)}</strong></div>
                 <div className="return-track"><span className={change !== null && change < 0 ? "return-negative" : "return-positive"} style={{ width: (change === null ? 0 : Math.min(100, Math.abs(change) * 1.5)) + "%" }} /></div>
+                <div className="returns-caption">{profit === null ? "No Webull position data" : `${profit >= 0 ? "+" : "−"}${Math.abs(profit).toFixed(2)} unrealized P/L`}</div>
               </div>;
             })}
           </div>
         </div>
-        <p className="disclaimer">Daily closing prices are sourced from Yahoo Finance. Portfolio return is a daily compounded weighted-index proxy using the displayed portfolio weights; it is not actual account performance and does not represent a fixed-share portfolio. Prices and returns are shown only when all six holdings have a common trading date.</p>
+        <p className="disclaimer">Actual holding returns and unrealized profit/loss are sourced from the connected Webull account snapshot. Snapshot values reflect open positions only; realized gains, dividends, fees, taxes and FX effects are not included. Market benchmark history below remains a separate price-return comparison.</p>
       </section>
 
       <section className="performance section" id="performance">
