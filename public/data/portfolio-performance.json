@@ -1,0 +1,58 @@
+{
+  "source": "Webull connected account snapshot",
+  "asOf": "2026-12-08",
+  "currency": "USD",
+  "totalCost": 12245.35,
+  "totalUnrealizedPL": 1837.35,
+  "totalReturnPct": 15,
+  "positions": {
+    "CB": {
+      "ticker": "CB",
+      "quantity": 11,
+      "costPrice": 303.33,
+      "lastPrice": 380.69,
+      "unrealizedPL": 850.96,
+      "returnPct": 25.5
+    },
+    "PDD": {
+      "ticker": "PDD",
+      "quantity": 27,
+      "costPrice": 83.91,
+      "lastPrice": 86.36,
+      "unrealizedPL": 63.68,
+      "returnPct": 2.81
+    },
+    "SIRI": {
+      "ticker": "SIRI",
+      "quantity": 55,
+      "costPrice": 22.01,
+      "lastPrice": 33.07,
+      "unrealizedPL": 607.23,
+      "returnPct": 50.16
+    },
+    "BRK.B": {
+      "ticker": "BRK.B",
+      "quantity": 4,
+      "costPrice": 506.98,
+      "lastPrice": 576.51,
+      "unrealizedPL": 275.97,
+      "returnPct": 13.61
+    },
+    "TME": {
+      "ticker": "TME",
+      "quantity": 188,
+      "costPrice": 9.01,
+      "lastPrice": 10.1,
+      "unrealizedPL": 204.86,
+      "returnPct": 12.09
+    },
+    "LEN": {
+      "ticker": "LEN",
+      "quantity": 20,
+      "costPrice": 85.54,
+      "lastPrice": 77.36,
+      "unrealizedPL": -165.35,
+      "returnPct": -9.67
+    }
+  }
+}
