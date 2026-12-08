@@ -4,16 +4,18 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 
 type DailyPoint = { date: string; king: number; spy: number };
+type ActualPosition = { quantity: number; costPrice: number; lastPrice: number; unrealizedPL: number; returnPct: number };
+type ActualPortfolio = { asOf: string; source: string; currency: string; totalCost: number; totalUnrealizedPL: number; totalReturnPct: number; positions: Record<string, ActualPosition> };
 type MarketData = {
   asOf: string;
   baseDate: string;
   generatedAt: string;
   methodology: string;
-  symbols: Record<string, { close: number; previousClose: number }>;
+  symbols: Record<string, { close: number; previousClose: number; baseClose: number; ytdReturn: number }>;
   performance: DailyPoint[];
 };
 
-const nav = [["Portfolio Holdings", "#portfolio"], ["Investment Research", "#research"], ["Contact", "#contact"]];
+const nav = [["Portfolio Holdings", "#portfolio"], ["Contact", "#contact"]];
 const holdings = [
   { ticker: "CB", name: "Chubb Limited", weight: 29.21, domain: "chubb.com" },
   { ticker: "PDD", name: "PDD Holdings", weight: 16.76, domain: "pddholdings.com" },
@@ -27,9 +29,14 @@ const pct = (value: number) => `${value > 0 ? "+" : ""}${value.toFixed(2)}%`;
 
 export default function Home() {
   const [market, setMarket] = useState<MarketData | null>(null);
+  const [actual, setActual] = useState<ActualPortfolio | null>(null);
   const [marketError, setMarketError] = useState("");
   useEffect(() => {
     let active = true;
+    fetch("/data/portfolio-performance.json", { cache: "no-store" })
+      .then(async response => { if (!response.ok) throw new Error("Webull portfolio snapshot is unavailable."); return response.json(); })
+      .then(data => { if (active) setActual(data); })
+      .catch(() => { if (active) setActual(null); });
     fetch("/data/market-history.json", { cache: "no-store" })
       .then(async response => {
         if (!response.ok) throw new Error("Daily market data is not available yet.");
@@ -97,20 +104,22 @@ export default function Home() {
             </div>
           </div>
           <div className="returns-panel">
-            <div className="combined-performance"><small>COMPOUNDED PORTFOLIO RETURN · DAILY CLOSE</small><strong className={kingReturn === null ? "" : kingReturn >= 0 ? "positive" : "negative"}>{kingReturn === null ? "—" : pct(kingReturn)}</strong><span>{market ? `Since ${formatDate(market.baseDate)} · Updated ${formatDate(market.asOf)}` : marketError || "Waiting for daily market data"}</span></div>
-            <div className="visual-label">LATEST DAILY CLOSE · USD</div>
-            <div className="returns-caption">Price change versus previous trading close</div>
+            <div className="combined-performance"><small>ACTUAL UNREALIZED RETURN · WEBULL</small><strong className={!actual ? "" : actual.totalUnrealizedPL >= 0 ? "positive" : "negative"}>{actual ? `${actual.totalUnrealizedPL >= 0 ? "+" : "−"}${Math.abs(actual.totalUnrealizedPL).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : "—"}</strong><span>{actual ? `${pct(actual.totalReturnPct)} return on invested cost · Snapshot ${formatDate(actual.asOf)}` : "Webull portfolio snapshot unavailable"}</span></div>
+            <div className="visual-label">INDIVIDUAL HOLDING RETURNS</div>
+            <div className="returns-caption">Unrealized profit/loss against each holding’s average cost · USD</div>
             {holdings.map(item => {
-              const quote = market?.symbols?.[item.symbol ?? item.ticker];
-              const change = quote ? (quote.close / quote.previousClose - 1) * 100 : null;
+              const position = actual?.positions?.[item.ticker];
+              const change = position?.returnPct ?? null;
+              const profit = position?.unrealizedPL ?? null;
               return <div className="holding-return" key={item.ticker}>
                 <div className="holding-return-top"><b>{item.ticker}</b><strong className={change === null ? "" : change < 0 ? "negative" : "positive"}>{change === null ? "—" : pct(change)}</strong></div>
-                <div className="return-track"><span className={change !== null && change < 0 ? "return-negative" : "return-positive"} style={{ width: (change === null ? 0 : Math.min(100, Math.abs(change) * 12)) + "%" }} /></div>
+                <div className="return-track"><span className={change !== null && change < 0 ? "return-negative" : "return-positive"} style={{ width: (change === null ? 0 : Math.min(100, Math.abs(change) * 1.5)) + "%" }} /></div>
+                <div className="returns-caption">{profit === null ? "No Webull position data" : `${profit >= 0 ? "+" : "−"}${Math.abs(profit).toFixed(2)} unrealized P/L`}</div>
               </div>;
             })}
           </div>
         </div>
-        <p className="disclaimer">Daily closing prices are sourced from Yahoo Finance. Portfolio return is a daily compounded weighted-index proxy using the displayed portfolio weights; it is not actual account performance and does not represent a fixed-share portfolio. Prices and returns are shown only when all six holdings have a common trading date.</p>
+        <p className="disclaimer">Actual holding returns and unrealized profit/loss are sourced from the connected Webull account snapshot. Snapshot values reflect open positions only; realized gains, dividends, fees, taxes and FX effects are not included. Market benchmark history below remains a separate price-return comparison.</p>
       </section>
 
       <section className="performance section" id="performance">
@@ -138,11 +147,6 @@ export default function Home() {
           {spread !== null && <div className="performance-spread">{spread >= 0 ? "Outperformed" : "Underperformed"} benchmark by <strong>{Math.abs(spread).toFixed(2)} percentage points</strong></div>}
         </div>
         <p className="disclaimer">{market?.methodology ?? "The performance series is calculated from daily closing prices, with portfolio weights fixed at the published allocation. It compounds the weighted daily returns and compares the result with SPY price return; dividends, fees, taxes, FX, deposits, withdrawals and changes in actual share quantities are excluded."}</p>
-      </section>
-      <section className="research section" id="research">
-        <div className="section-heading"><div className="section-title-line"><div className="section-kicker">03 / RESEARCH</div><h2>Investment Research</h2></div></div>
-        <p className="research-intro">Independent research and company analysis by KING LONG.</p>
-        <div className="research-empty"><p>Research articles will be published here.</p><span>Company analysis · Investment thesis · Valuation</span></div>
       </section>
       <footer id="contact">
         <div className="footer-top"><div className="brand footer-brand"><span className="brand-mark">K</span><span>KING <i>LONG</i></span></div><div className="footer-message">KING LONG<br />Investment Portfolio · Thailand</div><a className="footer-contact" href="https://x.com/b_phirawat" target="_blank" rel="noreferrer">X / @b_phirawat <ArrowUpRight size={15} /></a></div>
