@@ -1,37 +1,37 @@
 {
   "source": "Yahoo Finance chart API",
-  "generatedAt": "2026-12-09T07:46:58.905Z",
-  "asOf": "2026-12-08",
+  "generatedAt": "2026-12-10T11:23:09.639Z",
+  "asOf": "2026-12-09",
   "baseDate": "2025-12-31",
   "methodology": "Daily close-to-close weighted basket using the published portfolio weights, compounded daily; SPY price return proxy. This is a weighted index proxy, not actual account return or a fixed-share portfolio.",
   "symbols": {
     "CB": {
-      "close": 378.929993,
-      "previousClose": 378.459991
+      "close": 372.119995,
+      "previousClose": 378.929993
     },
     "PDD": {
-      "close": 89.150002,
-      "previousClose": 86.68
+      "close": 89.120003,
+      "previousClose": 89.150002
     },
     "BRK-B": {
-      "close": 577.369995,
-      "previousClose": 576.280029
+      "close": 571.48999,
+      "previousClose": 577.369995
     },
     "TME": {
-      "close": 10.1,
-      "previousClose": 10.03
+      "close": 10.22,
+      "previousClose": 10.1
     },
     "SIRI": {
-      "close": 32.290001,
-      "previousClose": 33.099998
+      "close": 32.34,
+      "previousClose": 32.290001
     },
     "LEN": {
-      "close": 76.32,
-      "previousClose": 78.57
+      "close": 79.220001,
+      "previousClose": 76.32
     },
     "SPY": {
-      "close": 724.359985,
-      "previousClose": 721.140015
+      "close": 724.75,
+      "previousClose": 724.359985
     }
   },
   "performance": [
@@ -1214,6 +1214,11 @@
       "date": "2026-12-08",
       "king": 2.6268,
       "spy": 6.2236
+    },
+    {
+      "date": "2026-12-09",
+      "king": 2.5529,
+      "spy": 6.2808
     }
   ]
 }
