@@ -60,7 +60,16 @@ const payload = {
   asOf: latestDate,
   baseDate: firstDate,
   methodology: "Daily close-to-close weighted basket using the published portfolio weights, compounded daily; SPY price return proxy. This is a weighted index proxy, not actual account return or a fixed-share portfolio.",
-  symbols: Object.fromEntries(symbols.map(s => [s, { close: histories[s].get(latestDate), previousClose: histories[s].get(commonDates.at(-2)) }])),
+  symbols: Object.fromEntries(symbols.map(s => {
+    const baseClose = histories[s].get(firstDate);
+    const close = histories[s].get(latestDate);
+    return [s, {
+      close,
+      previousClose: histories[s].get(commonDates.at(-2)),
+      baseClose,
+      ytdReturn: Number(((close / baseClose - 1) * 100).toFixed(4))
+    }];
+  })),
   performance
 };
 await fs.mkdir("public/data", { recursive: true });
