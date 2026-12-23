@@ -1,6 +1,6 @@
 {
   "source": "Yahoo Finance chart API",
-  "generatedAt": "2026-12-22T04:00:02.902Z",
+  "generatedAt": "2026-12-23T03:27:45.422Z",
   "asOf": "2026-12-21",
   "baseDate": "2025-12-31",
   "methodology": "Daily close-to-close weighted basket using the published portfolio weights, compounded daily; SPY price return proxy. This is a weighted index proxy, not actual account return or a fixed-share portfolio.",
